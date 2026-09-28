@@ -23,8 +23,8 @@ export const NavBar = () => {
   ];
 
   return (
-    <header className="w-full ">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-2 sm:px-4">
+    <header className="w-full  max-w-6xl mx-auto">
+      <nav className="mx-auto  flex h-16 items-center justify-between px-2 sm:px-4">
         {/* Logo */}
         <Link
           href="/"
@@ -43,7 +43,7 @@ export const NavBar = () => {
           </div> */}
 
           {/* Wordmark */}
-          <h1 className="text-[20px] text-neutral-900 font-semibold tracking-[-0.03em] ">
+          <h1 className="text-[20px] text-neutral-900 font-bold font-sans tracking-[-0.03em] ">
             Omin
             <span className="text-primary">fy</span>
           </h1>
@@ -55,7 +55,7 @@ export const NavBar = () => {
             <Link
               key={link.name}
               href={link.href}
-              className="text-[14px] text-neutral-700 font-medium   font-sans  transition-colors hover:text-neutral-500"
+              className="text-[14px] text-neutral-700 font-medium   font-sans  transition-colors hover:text-neutral-400"
             >
               {link.name}
             </Link>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const HeroSection = () => {
   return (
-    <div className=" w-full px-2    py-12 sm:py-18">
+    <div className=" w-full px-2  max-w-6xl mx-auto  py-12 sm:py-18">
       <div className="flex flex-col sm:flex-row  py-8 sm:py-12 justify-center items-center ">
         {/*Lef-side */}
         <div className="text-left flex flex-col gap-2 w-full  p-1">
