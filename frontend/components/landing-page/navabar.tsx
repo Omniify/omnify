@@ -48,8 +48,8 @@ export const NavBar = () => {
         {/* Logo */}
         <Link
           href="/"
-          className="group flex w-fit gap-1 items-center "
-          aria-label="Omnify"
+          className = "group flex w-fit gap-1 items-center "
+          aria-label = "Omnify"
         >
           {/* Logo mark */}
           {/* <div className="relative  flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ">
@@ -63,10 +63,11 @@ export const NavBar = () => {
           </div> */}
 
           {/* Wordmark */}
-          <h1 className="text-[20px] text-neutral-900 font-semibold font-sans tracking-[-0.03em] ">
+          <h1 className="text-[20px] text-neutral-900 font-semibold tracking-[-0.03em] ">
             Omin
             <span className="text-primary">fy</span>
           </h1>
+
         </Link>
 
         {/* Navigation */}
@@ -94,9 +95,9 @@ export const NavBar = () => {
           </Link>
           <Link
             href="/register"
-            className=" rounded-md   px-2.5 py-1 text-[12px] font-medium  shadow-primary/50 hover:text-neutral-100
+            className=" rounded-md border-[1.5px] border-primary/70  px-2.5 py-1 text-[12px] font-medium  shadow-primary/50 hover:text-neutral-100
             font-sans bg-primary/90 text-secondary  
-             hover:opacity-90 transition-all duration-300"
+             hover:opacity-80 transition-all duration-300"
           >
             Get started
           </Link>
