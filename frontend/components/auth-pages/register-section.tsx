@@ -20,7 +20,7 @@ export const RegisterPage = () => {
       <div className="  grid grid-cols-1 sm:grid-cols-2 gap-1 ">
         {/*Left side */}
         {/* Left side */}
-        <div className="hidden sm:flex flex-col relative overflow-hidden px-6 py-6">
+        <div className="hidden sm:flex flex-col relative  overflow-hidden px-6 py-6">
           {/* Logo */}
           <div className="flex items-center gap-1 tracking-tight">
             <div className="flex h-5.5 w-5.5 shrink-0 items-center justify-center overflow-hidden rounded-[7px] border border-primary bg-primary">
@@ -60,11 +60,11 @@ export const RegisterPage = () => {
           {/* Image */}
           <div className="relative mt-6 min-h-[280px] flex-1 overflow-hidden">
             <Image
-              src="/images/main-image.png"
+              src="/images/tools.png"
               alt="Omnify dashboard"
               fill
               priority
-              sizes="(max-width: 1024px) 50vw, 600px"
+              sizes="(max-width: 1024px) 60vw, 800px"
               className="object-contain object-center"
             />
           </div>

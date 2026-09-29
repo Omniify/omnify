@@ -42,8 +42,8 @@ const TrustedSection = () => {
                 height="1.8em"
                 viewBox="0 49.4 512 399.42"
               >
-                <g fill="none" fill-rule="evenodd">
-                  <g fill-rule="nonzero">
+                <g fill="none" fillRule="evenodd">
+                  <g fillRule="nonzero">
                     <path
                       fill="#4285f4"
                       d="M34.91 448.818h81.454V251L0 163.727V413.91c0 19.287 15.622 34.91 34.91 34.91z"
@@ -63,7 +63,7 @@ const TrustedSection = () => {
                   />
                   <path
                     fill="#c5221f"
-                    fill-rule="nonzero"
+                    fillRule="nonzero"
                     d="M0 117.182v46.545L116.364 251V99.727L83.782 75.291C49.25 49.4 0 74.04 0 117.18z"
                   />
                 </g>
@@ -85,7 +85,7 @@ const TrustedSection = () => {
               >
                 <title>google-calendar</title>
                 <g fill="none">
-                  <g clip-path="url(#SVGuyku8X7A)">
+                  <g clipPath="url(#SVGuyku8X7A)">
                     <path
                       fill="#fff"
                       d="M390.736 121.264H121.264v269.472h269.472z"
@@ -149,8 +149,8 @@ const TrustedSection = () => {
                     y1="100%"
                     y2="0%"
                   >
-                    <stop offset="0%" stop-color="#1faf38" />
-                    <stop offset="100%" stop-color="#60d669" />
+                    <stop offset="0%" stopColor="#1faf38" />
+                    <stop offset="100%" stopColor="#60d669" />
                   </linearGradient>
                   <linearGradient
                     id="SVGefMkoEOd"
@@ -159,8 +159,8 @@ const TrustedSection = () => {
                     y1="100%"
                     y2="0%"
                   >
-                    <stop offset="0%" stop-color="#f9f9f9" />
-                    <stop offset="100%" stop-color="#fff" />
+                    <stop offset="0%" stopColor="#f9f9f9" />
+                    <stop offset="100%" stopColor="#fff" />
                   </linearGradient>
                 </defs>
                 <path
@@ -233,9 +233,9 @@ const TrustedSection = () => {
                 <title>notion-fill</title>
                 <path
                   fill="currentColor"
-                  fill-rule="evenodd"
+                  fillRule="evenodd"
                   d="M17.02 4.215a1 1 0 0 0-.632-.165l-10.143.78l1.137 1.137l10.998-.845zM21 5.99v-.456a2 2 0 0 0-.89-1.664l-1.98-1.32a3 3 0 0 0-1.895-.495l-11.388.876A2 2 0 0 0 3 4.926v10.407a3 3 0 0 0 .6 1.8l2.27 3.028a2 2 0 0 0 1.754.794l11.53-.887A2 2 0 0 0 21 18.074zm-2 1.09L8 7.926V18.92l11-.846zM16 8.5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-.5a1 1 0 0 1-.852-.476L12 12.72V17a1 1 0 1 1-2 0v-7a1 1 0 0 1 1-1h.5a1 1 0 0 1 .852.476L15 13.779V9.5a1 1 0 0 1 1-1"
-                  clip-rule="evenodd"
+                  clipRule="evenodd"
                 />
               </svg>
             </div>

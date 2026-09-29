@@ -1,8 +1,11 @@
+"use client";
 import { NavbarLinks } from "@/types/navgation-types";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export const NavBar = () => {
+  const [scrolled, setScrolled] = useState<boolean>(false);
   const NavLinks: NavbarLinks[] = [
     {
       name: "How it works",
@@ -22,9 +25,26 @@ export const NavBar = () => {
     },
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        console.log("Height", scrolled);
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <header className="w-full  max-w-6xl mx-auto">
-      <nav className="mx-auto  flex h-16 items-center justify-between px-2 sm:px-4">
+    <header
+      className={`w-full   mx-auto fixed top-0 z-50  left-0  right-0 ${scrolled ? "bg-secondary  blux-xs" : "  bg-transparent"}`}
+    >
+      <nav className="mx-auto  max-w-6xl w-full flex h-16 items-center justify-between px-2 sm:px-4">
         {/* Logo */}
         <Link
           href="/"
@@ -43,7 +63,7 @@ export const NavBar = () => {
           </div> */}
 
           {/* Wordmark */}
-          <h1 className="text-[20px] text-neutral-900 font-bold font-sans tracking-[-0.03em] ">
+          <h1 className="text-[20px] text-neutral-900 font-semibold font-sans tracking-[-0.03em] ">
             Omin
             <span className="text-primary">fy</span>
           </h1>
@@ -74,7 +94,7 @@ export const NavBar = () => {
           </Link>
           <Link
             href="/register"
-            className=" rounded-md border-[1.5px] border-primary/70  px-2.5 py-1 text-[12px] font-medium  shadow-primary/50 hover:text-neutral-100
+            className=" rounded-md   px-2.5 py-1 text-[12px] font-medium  shadow-primary/50 hover:text-neutral-100
             font-sans bg-primary/90 text-secondary  
              hover:opacity-90 transition-all duration-300"
           >
