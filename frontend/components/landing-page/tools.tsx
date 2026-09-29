@@ -1,29 +1,49 @@
-import { MessageCircle } from 'lucide-react'
-import React from 'react'
-
+import { MessageCircle } from "lucide-react";
+import Image from "next/image";
+import React from "react";
 
 export const Tools = () => {
   return (
-    <div className='h-180 w-full flex'>
-        <div className='h-170 w-140 mt-10 pt-15 pl-10'>
-             <p className='uppercase text-primary text-xm font-bold'>Everythings connected</p>
-            <h1 className='pt-7 font-bold text-5xl'>
-             <span>More than just apps.</span>
-             <br></br>
-             <span className=' text-primary'>It's your workflow.</span>
-            </h1>
-                 <p className='text-sm pt-12 w-90'>Omnity keeps your Messages, e-mails, Files, Calendar and Tools in perfect synchronized - so you can focus on what really matters.</p>
-            <div className='pt-10'>
-                <MessageCircle></MessageCircle><h2 className='pt-5'>Messages & Chats</h2>
-                 <h2 className='pt-5'>Calender & Meetings</h2>
-                 <h2 className='pt-5'>Emails & Files</h2>
-                 <h2 className='pt-5'>Apps & Integration</h2>
+    <div className="w-full py-12  px-2">
+      <div className="max-w-7xl mx-auto w-full ">
+        <div className="grid grid-cols-1  sm:grid-cols-2 gap-2">
+          <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
+            <div className="relative mx-auto mt-6 w-full max-w-3xl   bg-primary/10 h-full aspect-video overflow-hidden">
+              <Image
+                src="/images/tools-img.jpeg"
+                alt="Omnify dashboard"
+                fill
+                priority
+                className=" object-contain"
+              />
             </div>
-             <button className='pt-15 text-primary font-bold text-sm'>Learn more -</button>
+          </div>
+          <div>
+            <p className="uppercase text-primary text-xm font-bold">
+              Everythings connected
+            </p>
+            <h1 className="pt-7 font-bold text-5xl">
+              <span>More than just apps.</span>
+              <br></br>
+              <span className=" text-primary">It&apos;s your workflow.</span>
+            </h1>
+            <p className="text-sm pt-12 w-90">
+              Omnity keeps your Messages, e-mails, Files, Calendar and Tools in
+              perfect synchronized - so you can focus on what really matters.
+            </p>
+            <div className="pt-10">
+              <MessageCircle></MessageCircle>
+              <h2 className="pt-5">Messages & Chats</h2>
+              <h2 className="pt-5">Calender & Meetings</h2>
+              <h2 className="pt-5">Emails & Files</h2>
+              <h2 className="pt-5">Apps & Integration</h2>
+            </div>
+            <button className="pt-15 text-primary font-bold text-sm">
+              Learn more -
+            </button>
+          </div>
         </div>
-        <div className='h-150 w-150 bg-yellow-100 '>
-          <img src={'/images/tools-img.jpeg'}></img>
-        </div>
+      </div>
     </div>
-  )
-}
+  );
+};

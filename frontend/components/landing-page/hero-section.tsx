@@ -6,7 +6,7 @@ export const HeroSection = () => {
     <div className=" w-full px-2  max-w-6xl mx-auto py-12 sm:py-18">
       <div className="flex sm:flex-row flex-col py-8 sm:py-12 justify-center items-center ">
         <div className="text-left flex flex-col gap-2 w-full  p-1">
-          <div className=" flex gap-1.5 flex-col  p-0">
+          <div className=" flex gap-4 flex-col  p-0">
             <h1 className=" text-[20px]  flex flex-col  gap-0 tracking-tight  leading-none  sm:text-[32px] lg:text-5xl   font-sans font-semibold  text-neutral-950 ">
               <span className="dark:text-whit font-bold text-neutral-900">
                 Connect Everything.
@@ -21,7 +21,7 @@ export const HeroSection = () => {
 
           <Link
             href="/register"
-            className="rounded-md w-fit   border-[1.5px] border-primary/70   px-2.5 py-1  ms:text-[14px] text-[12px] font-medium  shadow-primary/40 hover:text-neutral-50
+            className="rounded-md w-fit mt-2   border-[1.5px] border-primary/70   px-2.5 py-1  ms:text-[14px] text-[12px] font-medium  shadow-primary/40 hover:text-neutral-50
             font-sans bg-primary/90 text-secondary  
              hover:opacity-80 transition-all duration-300"
           >

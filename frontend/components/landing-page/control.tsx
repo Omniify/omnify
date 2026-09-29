@@ -1,31 +1,64 @@
-import React from 'react'
+import { Check } from "lucide-react";
+import Image from "next/image";
+import React from "react";
+
+const features = [
+  "Unified inbox",
+  "Smart notifications",
+  "Quick access to your apps",
+];
 
 export const Control = () => {
   return (
-    <div className='h-100 w-full bg-gray-100 rounded-3xl'>
+    <div className="w-full py-12  px-2">
+      <div className="max-w-7xl mx-auto w-full ">
+        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 place-items-center">
+          {/* Left side */}
+          <div className="p-2 w-full">
+            <h1 className="text-sm text-primary font-sans font-medium uppercase">
+              One Workspace
+            </h1>
 
-         <h1 className='font-bold text-2xl text-center pt-5'>How Omnify Works</h1>
-         <p className='text-center text-sm py-0 '>Get started in just three simple steps.</p>
+            <div className="mt-6 flex flex-col gap-2.5">
+              <h2 className="text-[21px] max-w-[28rem] sm:text-4xl font-semibold font-sans text-left">
+                Your entire digital world,{" "}
+                <span className="text-primary">in one place</span>
+              </h2>
+              <p className="text-left text-[14px] text-neutral-600 font-sans max-w-xs">
+                See your messages, meetings, emails and connected applications
+                without constantly switching tabs.
+              </p>
+            </div>
 
-        <div className='flex justify-between'>
-         <div className='h-42 w-45 bg-white mt-20 ml-20 py-4 px-4 rounded-2xl'>
-             <h1 className='pt-2 text-primary font-bold bg-green-200 h-10 w-10 text-center rounded-full'>01</h1>
-             <h2 className='pt-3 font-bold text-xm'>Connect</h2>
-             <p className='pt-3 text-xs'>Link your favorite apps and services.</p>
-         </div>
+            <div className="py-8 mt-4 flex flex-col gap-3 justify-start items-start">
+              {features.map((feature) => (
+                <div key={feature} className="flex gap-2.5 items-center">
+                  <span className="w-4.5 h-4.5 bg-primary/80 border border-primary/60 text-white rounded-full flex items-center justify-center">
+                    <Check size={14} />
+                  </span>
+                  <p className="text-[12.5px] font-medium font-sans text-neutral-800">
+                    {feature}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
-         <div className='h-42 w-45 bg-white mt-20 ml-10 py-4 px-4 rounded-2xl'>
-             <h1 className='pt-2 text-primary font-bold bg-green-200 h-10 w-10 text-center rounded-full'>02</h1>
-             <h2 className='pt-3 font-bold text-xm'>Organize</h2>
-             <p className='pt-3 text-xs'>Bring your tools, messages, and workflows together.</p>
-         </div>
-
-         <div className='h-42 w-45 bg-white mt-20 ml-10 mr-20 py-4 px-4 rounded-2xl'>
-             <h1 className='pt-2 text-primary font-bold bg-green-200 h-10 w-10 text-center rounded-full'>03</h1>
-             <h2 className='pt-3 font-bold text-xm'>Control</h2>
-             <p className='pt-3 text-xs'>Manage your connected workspace from one place.</p>
-         </div>
+          {/* Right side */}
+          <div className="w-full p-0">
+            <div className="relative mt-6 w-full aspect-[16/10] sm:aspect-video sm:scale-110 sm:origin-left">
+              <Image
+                src="/images/dashbord.png"
+                alt="Omnify dashboard"
+                fill
+                priority
+                sizes="(max-width: 640px) 100vw, 60vw"
+                className="object-contain object-center"
+              />
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-  )
-}
+  );
+};
