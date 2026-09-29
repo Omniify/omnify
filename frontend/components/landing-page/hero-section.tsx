@@ -3,9 +3,8 @@ import Link from "next/link";
 
 export const HeroSection = () => {
   return (
-    <div className=" w-full px-2  max-w-6xl mx-auto  py-12 sm:py-18">
-      <div className="flex flex-col sm:flex-row  py-8 sm:py-12 justify-center items-center ">
-        {/*Lef-side */}
+    <div className=" w-full px-2  max-w-6xl mx-auto py-12 sm:py-18">
+      <div className="flex sm:flex-row flex-col py-8 sm:py-12 justify-center items-center ">
         <div className="text-left flex flex-col gap-2 w-full  p-1">
           <div className=" flex gap-1.5 flex-col  p-0">
             <h1 className=" text-[20px]  flex flex-col  gap-0 tracking-tight  leading-none  sm:text-[32px] lg:text-5xl   font-sans font-semibold  text-neutral-950 ">
