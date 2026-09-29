@@ -8,9 +8,9 @@ export const Tools = () => {
       <div className="max-w-7xl mx-auto w-full ">
         <div className="grid grid-cols-1  sm:grid-cols-2 gap-2">
           <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
-            <div className="relative mx-auto mt-6 w-full max-w-3xl   bg-primary/10 h-full aspect-video overflow-hidden">
+            <div className="relative mx-auto mt-6 w-full max-w-3xl  rounded-3xl bg-primary/10 h-full aspect-video overflow-hidden">
               <Image
-                src="/images/tools-img.jpeg"
+                src="/images/tools.png"
                 alt="Omnify dashboard"
                 fill
                 priority
