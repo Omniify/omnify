@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/landing-page/hero-section";
 import { NavBar } from "@/components/landing-page/navabar";
 import { Screen } from "@/components/landing-page/screen";
 import { Tools } from "@/components/landing-page/tools";
+import { Works } from "@/components/landing-page/works";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <HeroSection />
       <TrustedSection />
       <Control />
+      <Works />
       <Tools />
       <Footer />
     </div>

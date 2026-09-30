@@ -1,12 +1,34 @@
-import { MessageCircle } from "lucide-react";
+import { BrainCircuit, Calendar, Check, Mail, MailCheck } from "lucide-react";
 import Image from "next/image";
-import React from "react";
+import React, { ReactNode } from "react";
 
+interface PointsData {
+  point: string;
+  icon: ReactNode;
+}
 export const Tools = () => {
+  const features: PointsData[] = [
+    {
+      point: "Messages &  Chats",
+      icon: <Mail size={15} />,
+    },
+    {
+      point: "Calendar & Meetings",
+      icon: <Calendar size={15} />,
+    },
+    {
+      point: "Email & Files",
+      icon: <MailCheck size={15} />,
+    },
+    {
+      point: "Apps & Integrations",
+      icon: <BrainCircuit size={15} />,
+    },
+  ];
   return (
-    <div className="w-full py-12  px-2">
+    <div className="w-full py-12 mt-4  px-2">
       <div className="max-w-7xl mx-auto w-full ">
-        <div className="grid grid-cols-1  sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1  sm:grid-cols-2  gap-3">
           <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
             <div className="relative mx-auto mt-6 w-full max-w-3xl  rounded-3xl bg-primary/10 h-full aspect-video overflow-hidden">
               <Image
@@ -18,29 +40,33 @@ export const Tools = () => {
               />
             </div>
           </div>
-          <div>
-            <p className="uppercase text-primary text-xm font-bold">
-              Everythings connected
-            </p>
-            <h1 className="pt-7 font-bold text-5xl">
-              <span>More than just apps.</span>
-              <br></br>
-              <span className=" text-primary">It&apos;s your workflow.</span>
-            </h1>
-            <p className="text-sm pt-12 w-90">
-              Omnity keeps your Messages, e-mails, Files, Calendar and Tools in
-              perfect synchronized - so you can focus on what really matters.
-            </p>
-            <div className="pt-10">
-              <MessageCircle></MessageCircle>
-              <h2 className="pt-5">Messages & Chats</h2>
-              <h2 className="pt-5">Calender & Meetings</h2>
-              <h2 className="pt-5">Emails & Files</h2>
-              <h2 className="pt-5">Apps & Integration</h2>
+          <div className="p-2 w-full py-4 px-3 ">
+            <div className="mt-6 flex flex-col gap-2.5">
+              <h1 className="text-[12px] text-primary font-sans font-medium uppercase">
+                Everythibg connected
+              </h1>
+              <h2 className="text-[21px] max-w-[24rem] sm:text-4xl font-semibold font-sans text-left">
+                More than just apps.{" "}
+                <span className="text-primary">It&apos;s your workflow</span>
+              </h2>
+              <p className="text-left  tracking-tighter text-[14px] text-neutral-600 font-sans max-w-sm">
+                Onmnify keeps your communications, fits, calendar and tools in
+                perfects sync so you can focus on what really matters.
+              </p>
             </div>
-            <button className="pt-15 text-primary font-bold text-sm">
-              Learn more -
-            </button>
+
+            <div className="py-8  mt-4 flex  flex-col gap-4 justify-center  items-start">
+              {features.map((feature, i) => (
+                <div key={i} className="flex gap-2.5 items-center">
+                  <span className="w-6 h-6 bg-primary/70 border border-primary/10 text-white rounded-full flex items-center justify-center">
+                    {feature.icon}
+                  </span>
+                  <p className="text-[16px]  font-sans text-neutral-700">
+                    {feature.point}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

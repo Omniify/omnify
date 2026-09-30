@@ -15,7 +15,7 @@ export const Control = () => {
         <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 place-items-center">
           {/* Left side */}
           <div className="p-2 w-full">
-            <h1 className="text-sm text-primary font-sans font-medium uppercase">
+            <h1 className="text-[12px] text-primary font-sans font-medium uppercase">
               One Workspace
             </h1>
 
@@ -33,10 +33,10 @@ export const Control = () => {
             <div className="py-8 mt-4 flex flex-col gap-3 justify-start items-start">
               {features.map((feature) => (
                 <div key={feature} className="flex gap-2.5 items-center">
-                  <span className="w-4.5 h-4.5 bg-primary/80 border border-primary/60 text-white rounded-full flex items-center justify-center">
+                  <span className="w-4.5 h-4.5 bg-primary/70 border border-primary/60 text-white rounded-full flex items-center justify-center">
                     <Check size={14} />
                   </span>
-                  <p className="text-[12.5px] font-medium font-sans text-neutral-800">
+                  <p className="text-[14px]  font-sans text-neutral-700">
                     {feature}
                   </p>
                 </div>

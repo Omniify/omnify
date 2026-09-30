@@ -42,14 +42,14 @@ export const NavBar = () => {
 
   return (
     <header
-      className={`w-full   mx-auto fixed top-0 z-50  left-0  right-0 ${scrolled ? "bg-secondary  blux-xs" : "  bg-transparent"}`}
+      className={`w-full    mx-auto fixed top-0 z-50  left-0  right-0 ${scrolled ? "bg-secondary  blux-xs" : "  bg-transparent"}`}
     >
-      <nav className="mx-auto  max-w-6xl w-full flex h-16 items-center justify-between px-2 sm:px-4">
+      <nav className="mx-auto   max-w-6xl w-full flex h-16 items-center justify-between px-2 sm:px-4">
         {/* Logo */}
         <Link
           href="/"
-          className = "group flex w-fit gap-1 items-center "
-          aria-label = "Omnify"
+          className="group flex w-fit gap-1 items-center "
+          aria-label="Omnify"
         >
           {/* Logo mark */}
           {/* <div className="relative  flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ">
@@ -67,7 +67,6 @@ export const NavBar = () => {
             Omin
             <span className="text-primary">fy</span>
           </h1>
-
         </Link>
 
         {/* Navigation */}
