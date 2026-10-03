@@ -1,13 +1,10 @@
-import {
-  ArrowUpRight
-} from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
 const Footer = () => {
   return (
     <footer className="w-full bg-white px-4 py-12 sm:px-6 lg:px-8">
-      {/* CTA Section */}
+      {/* ================= CTA SECTION ================= */}
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-3 py-6 sm:py-8">
           <h3 className="font-sans text-[11px] font-semibold uppercase tracking-wide text-primary sm:text-xs">
@@ -33,17 +30,18 @@ const Footer = () => {
                 className="group inline-flex w-fit items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-primary/80"
               >
                 <span>Create your account</span>
-                {/* <MoveRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" /> */}
+
+                <i className="ri-arrow-right-line text-base transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Footer Main */}
+      {/* ================= MAIN FOOTER ================= */}
       <div className="mx-auto my-12 w-full max-w-6xl border-t border-neutral-200 pt-10 sm:my-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          {/* Brand */}
+          {/* ================= BRAND ================= */}
           <div className="lg:col-span-2">
             <Link
               href="/"
@@ -56,52 +54,56 @@ const Footer = () => {
               Connect Everything. Lose Nothing.
             </p>
 
-            {/* Social Icons */}
-            {/* <div className="mt-6 flex items-center gap-2">
+            {/* ================= SOCIAL ICONS ================= */}
+            <div className="mt-6 flex items-center gap-2">
+              {/* Twitter / X */}
               <Link
                 href="#"
                 aria-label="Twitter"
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
               >
-                <Twitter className="size-4" />
+                <i className="ri-twitter-x-line text-base" />
               </Link>
 
+              {/* GitHub */}
               <Link
                 href="#"
                 aria-label="GitHub"
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
               >
-                <Github className="size-4" />
+                <i className="ri-github-line text-base" />
               </Link>
 
+              {/* LinkedIn */}
               <Link
                 href="#"
                 aria-label="LinkedIn"
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
               >
-                <Facebook className="size-4" />
+                <i className="ri-linkedin-line text-base" />
               </Link>
 
+              {/* Instagram */}
               <Link
                 href="#"
                 aria-label="Instagram"
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
               >
-                <Instagram className="size-4" />
+                <i className="ri-instagram-line text-base" />
               </Link>
 
+              {/* YouTube */}
               <Link
                 href="#"
                 aria-label="YouTube"
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
               >
-                <Youtube className="size-4" />
+                <i className="ri-youtube-line text-base" />
               </Link>
             </div>
-          </div> */}
           </div>
 
-          {/* Product */}
+          {/* ================= PRODUCT ================= */}
           <div>
             <h2 className="mb-4 text-sm font-semibold text-neutral-900">
               Product
@@ -110,28 +112,28 @@ const Footer = () => {
             <div className="flex flex-col gap-2.5 text-sm text-neutral-600">
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Features
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Integration
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Pricing
               </Link>
             </div>
           </div>
 
-          {/* Company */}
+          {/* ================= COMPANY ================= */}
           <div>
             <h2 className="mb-4 text-sm font-semibold text-neutral-900">
               Company
@@ -140,28 +142,28 @@ const Footer = () => {
             <div className="flex flex-col gap-2.5 text-sm text-neutral-600">
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 About
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Contact
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Help
               </Link>
             </div>
           </div>
 
-          {/* Legal */}
+          {/* ================= LEGAL ================= */}
           <div>
             <h2 className="mb-4 text-sm font-semibold text-neutral-900">
               Legal
@@ -170,21 +172,21 @@ const Footer = () => {
             <div className="flex flex-col gap-2.5 text-sm text-neutral-600">
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Privacy
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Terms
               </Link>
 
               <Link
                 href="#"
-                className="transition-colors hover:text-primary"
+                className="transition-colors duration-200 hover:text-primary"
               >
                 Cookies
               </Link>
@@ -192,16 +194,17 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* ================= BOTTOM BAR ================= */}
         <div className="mt-10 flex flex-col gap-4 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© Omnify 2026. All rights reserved.</p>
 
           <Link
             href="/"
-            className="group flex w-fit items-center gap-1 transition-colors hover:text-primary"
+            className="group flex w-fit items-center gap-1 transition-colors duration-200 hover:text-primary"
           >
-            Back to top
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span>Back to top</span>
+
+            <i className="ri-arrow-up-right-line text-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

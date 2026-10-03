@@ -58,7 +58,7 @@ export const RegisterPage = () => {
           </div>
 
           {/* Image */}
-          <div className="relative mt-6 min-h-[280px] flex-1 overflow-hidden">
+          <div className="relative mt-6 min-h-70 flex-1 overflow-hidden">
             <Image
               src="/images/tools.png"
               alt="Omnify dashboard"

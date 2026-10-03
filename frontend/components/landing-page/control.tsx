@@ -20,7 +20,7 @@ export const Control = () => {
             </h1>
 
             <div className="mt-6 flex flex-col gap-2.5">
-              <h2 className="text-[21px] max-w-[28rem] sm:text-4xl font-semibold font-sans text-left">
+              <h2 className="text-[21px] max-w-md sm:text-4xl font-semibold font-sans text-left">
                 Your entire digital world,{" "}
                 <span className="text-primary">in one place</span>
               </h2>
@@ -46,7 +46,7 @@ export const Control = () => {
 
           {/* Right side */}
           <div className="w-full p-0">
-            <div className="relative mt-6 w-full aspect-[16/10] sm:aspect-video sm:scale-110 sm:origin-left">
+            <div className="relative mt-6 w-full aspect-16/10 sm:aspect-video sm:scale-110 sm:origin-left">
               <Image
                 src="/images/dashbord.png"
                 alt="Omnify dashboard"
