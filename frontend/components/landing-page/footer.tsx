@@ -25,14 +25,22 @@ const Footer = () => {
             </p>
 
             <div>
-              <Link
-                href="/register"
-                className="group inline-flex w-fit items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-primary/80"
-              >
-                <span>Create your account</span>
+            <Link
+              href="/register"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+            >
+              <span className="relative z-10 transition-transform duration-300 group-hover:-translate-x-0.5">
+                Create your account
+              </span>
 
-                <i className="ri-arrow-right-line text-base transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <span className="relative z-10 flex size-7 items-center justify-center overflow-hidden rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
+              <i className="ri-arrow-right-line text-sm transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+
+            {/* Shine effect */}
+              <span className="absolute -left-20 top-0 h-full w-12 rotate-12 bg-white/20 blur-sm transition-all duration-700 group-hover:left-[120%]" />
+            </Link>
+
             </div>
           </div>
         </div>
@@ -203,8 +211,6 @@ const Footer = () => {
             className="group flex w-fit items-center gap-1 transition-colors duration-200 hover:text-primary"
           >
             <span>Back to top</span>
-
-            <i className="ri-arrow-up-right-line text-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

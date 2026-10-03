@@ -52,7 +52,7 @@ export const NavBar = () => {
           aria-label="Omnify"
         >
           {/* Logo mark */}
-          {/* <div className="relative  flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ">
+          {/* <div className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ">
             <Image
               src="/images/logo.png"
               alt="Omnify"
@@ -63,7 +63,7 @@ export const NavBar = () => {
           </div> */}
 
           {/* Wordmark */}
-          <h1 className="text-[20px] text-neutral-900 font-semibold tracking-[-0.03em] ">
+          <h1 className="text-[30px] text-neutral-900 font-semibold tracking-[-0.03em] ">
             Omin
             <span className="text-primary">fy</span>
           </h1>
@@ -83,24 +83,42 @@ export const NavBar = () => {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-5 ">
-          <Link
-            href="/login"
-            className=" rounded-md  sm:block hidden px-2.5 py-1 text-[14px] font-medium  shadow-primary/50 
-            font-sans  text-neutral-700   hover:text-neutral-500
-             hover:opacity-90 transition-all duration-300"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className=" rounded-md border-[1.5px] border-primary/70  px-2.5 py-1 text-[12px] font-medium  shadow-primary/50 hover:text-neutral-100
-            font-sans bg-primary/90 text-secondary  
-             hover:opacity-80 transition-all duration-300"
-          >
-            Get started
-          </Link>
-        </div>
+
+        <div className="flex items-center gap-4 sm:gap-5">
+
+        {/* Login */}
+
+        <Link
+           href="/login"
+           className="group hidden items-center gap-1 rounded-md px-1.5 py-1.5 font-sans text-[15px] font-medium text-neutral-700 transition-all duration-300 sm:flex hover:text-primary"
+        >
+           <span>Login</span>
+
+           <i className="ri-arrow-right-line text-sm opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+        </Link>
+
+        {/* Get Started */}
+
+        <Link
+           href="/register"
+           className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-primary/70 bg-primary px-2.5 py-2 font-sans text-[13px] font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)]"
+        >
+
+        {/* Hover background */}
+          <span className="absolute inset-0 origin-left scale-x-0 bg-black/15 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+
+        {/* Text */}
+          <span className="relative z-10">Get started</span>
+
+        {/* Arrow */}
+          <span className="relative z-10 flex size-5 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
+          <i className="ri-arrow-right-line text-xs transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
+
+        {/* Shine */}
+          <span className="absolute -left-10 top-0 h-full w-8 rotate-12 bg-white/30 blur-sm transition-all duration-700 group-hover:left-[120%]" />
+        </Link>
+       </div>
       </nav>
     </header>
   );
