@@ -29,7 +29,7 @@ export default function Home() {
 
 const TrustedSection = () => {
   return (
-    <div className=" w-full py-18  bg-white ">
+    <div id="connectors" className=" w-full py-18  bg-white ">
       <div className=" max-w-6xl mx-auto w-full">
         <div className=" text-center">
           <h1 className="text-lg sm:text-xl font-sans font-bold  leading-normal tracking-tighter   ">

@@ -26,7 +26,7 @@ export const Tools = () => {
     },
   ];
   return (
-    <div className="w-full py-12 mt-4  px-2">
+    <div id="integrations" className="w-full py-12 mt-4  px-2">
       <div className="max-w-7xl mx-auto w-full ">
         <div className="grid grid-cols-1  sm:grid-cols-2  gap-3">
           <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
