@@ -22,7 +22,10 @@ const steps = [
 ];
 
 const Arrow = () => (
-  <div className="flex shrink-0 items-center justify-center text-emerald-500 rotate-90 lg:rotate-0">
+  <div
+    id="how-it-works"
+    className="flex shrink-0 items-center justify-center text-emerald-500 rotate-90 lg:rotate-0"
+  >
     <svg
       width="20"
       height="20"
@@ -42,7 +45,7 @@ const Arrow = () => (
 
 export const Works = () => {
   return (
-    <div className="w-full bg-white py-12 px-4 sm:px-6">
+    <div className="w-full bg-white py-16 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto w-full">
         <div className="text-center">
           <h1 className="text-xl sm:text-4xl font-bold font-sans text-neutral-800">

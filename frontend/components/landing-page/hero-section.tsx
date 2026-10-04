@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,27 +20,24 @@ export const HeroSection = () => {
             </p>
           </div>
           <Link
-             href="/register"
-             className="group relative mt-2 inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border border-primary/70 bg-primary px-4 py-2 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)] sm:text-[14px]"
+            href="/register"
+            className="group relative mt-2 inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border border-primary/70 bg-primary px-4 py-2 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  sm:text-[14px]"
           >
-          {/* Hover background */}
-             <span className="absolute inset-0 origin-left scale-x-0 bg-black/15 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+            {/* Hover background */}
+            <span className="absolute inset-0 origin-left scale-x-0 bg-black/15 transition-transform duration-300 ease-out group-hover:scale-x-100" />
 
-          {/* Button text */}
-             <span className="relative z-10">Bring It Together</span>
+            {/* Button text */}
+            <span className="relative z-10">Bring It Together</span>
 
-          {/* Arrow */}
-             <span className="relative z-10 flex size-5 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
-             <i className="ri-arrow-right-line text-xs transition-transform duration-300 group-hover:translate-x-0.5" />
-             </span>
+            <ArrowRight size={20} />
 
-          {/* Shine effect */}
-             <span className="absolute -left-10 top-0 h-full w-8 rotate-12 bg-white/30 blur-sm transition-all duration-700 group-hover:left-[120%]" />
+            {/* Shine effect */}
+            <span className="absolute -left-10 top-0 h-full w-8 rotate-12 bg-white/30 blur-sm transition-all duration-700 group-hover:left-[120%]" />
           </Link>
         </div>
 
-          {/*Right side */}
-          <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
+        {/*Right side */}
+        <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
           <div className="relative mx-auto mt-6 w-full max-w-3xl aspect-video overflow-hidden">
             <Image
               src="/images/main-image.png"
