@@ -38,7 +38,10 @@ const Footer = () => {
                   Create your account
                 </span>
 
-                <ArrowRight size={20} className="" />
+              {/* Arrow */}
+                <span className="relative z-10 flex size-5 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
+                  <ArrowRight size={14} />
+                </span>
 
                 {/* Shine effect */}
                 <span className="absolute -left-20 top-0 h-full w-12 rotate-12 bg-white/20 blur-sm transition-all duration-700 group-hover:left-[120%]" />
