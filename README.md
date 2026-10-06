@@ -1,2 +1,2 @@
 # omnify
-working on it for now
+Working on it for now..

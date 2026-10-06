@@ -1,6 +1,6 @@
 "use client";
 import { NavbarLinks } from "@/types/navgation-types";
-
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -85,27 +85,25 @@ export const NavBar = () => {
         {/* Actions */}
 
         <div className="flex items-center gap-4 sm:gap-5">
-          {/* Login */}
 
-          <Link
+        {/* Login */}
+         <Link
             href="/login"
             className="group hidden items-center gap-1 rounded-md px-1.5 py-1.5 font-sans text-[15px] font-medium text-neutral-700 transition-all duration-300 sm:flex hover:text-primary"
-          >
+         >
             <span>Login</span>
+         </Link>
 
-            <i className="ri-arrow-right-line text-sm opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-          </Link>
-
-          {/* Get Started */}
-
+        {/* Get Started */}
           <Link
             href="/register"
-            className="group relative inline-flex items-center gap-2 overflow-hidden hover:bg-primary/80 rounded-2xl  border border-primary/70 hover:border-primary/60 bg-primary px-2 py-1.5 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  "
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl  border border-primary/70 bg-primary px-2 py-1.5 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  "
           >
-            {/* Hover background */}
-            Get started
-            {/* Arrow */}
+        {/* Shine effect */}
+            <span className="absolute -left-20 top-0 h-full w-12 rotate-12 bg-white/80 blur-sm transition-all duration-700 group-hover:left-[120%]" />
+              Get started
           </Link>
+          
         </div>
       </nav>
     </header>
