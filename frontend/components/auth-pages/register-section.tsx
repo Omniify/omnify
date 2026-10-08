@@ -11,8 +11,6 @@ import { z } from "zod";
 import { RegisterSchema } from "@/lib/form-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BACKENDAPI } from "@/types/url";
-// import { toast } from "sonner";
-
 
 
 export const RegisterPage = () => {
