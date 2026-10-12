@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff, LockKeyhole, ArrowLeft } from "lucide-react";
 import { Card } from "../ui/card";
 
-const NewPassword = () => {
+export const NewPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -32,7 +32,6 @@ const NewPassword = () => {
     <div className="flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <Card className="w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
         <div className="p-6 sm:p-8">
-
           {/* Logo */}
           <div className="mb-8 flex items-center gap-2">
             <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[7px] border border-primary bg-primary">
@@ -44,11 +43,7 @@ const NewPassword = () => {
                 fill="currentColor"
                 className="text-background"
               >
-                <path
-                  stroke="none"
-                  d="M0 0h24v24H0z"
-                  fill="none"
-                />
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
 
                 <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 5a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0v-4a3 3 0 0 0-3-3m0 2a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1" />
               </svg>
@@ -66,17 +61,13 @@ const NewPassword = () => {
             </h2>
 
             <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-6 text-neutral-500 sm:text-[15px]">
-              Create a strong new password for your account. Make sure
-              your new password is different from your previous password.
+              Create a strong new password for your account. Make sure your new
+              password is different from your previous password.
             </p>
           </div>
 
           {/* Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-5"
-          >
-
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* New Password */}
             <div className="flex flex-col gap-2">
               <label
@@ -107,17 +98,9 @@ const NewPassword = () => {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-neutral-400 transition-colors hover:text-neutral-700"
-                  aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
-                  }
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
@@ -140,20 +123,13 @@ const NewPassword = () => {
                 <input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type={
-                    showConfirmPassword
-                      ? "text"
-                      : "password"
-                  }
+                  type={showConfirmPassword ? "text" : "password"}
                   value={confirmPassword}
-                  onChange={(e) =>
-                    setConfirmPassword(e.target.value)
-                  }
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm new password"
                   autoComplete="new-password"
                   className={`h-11 w-full rounded-[6px] border bg-neutral-50 pl-10 pr-11 font-sans text-sm text-neutral-900 outline-none transition-all duration-200 placeholder:text-neutral-400 focus:bg-white focus:ring-2 ${
-                    confirmPassword.length > 0 &&
-                    !passwordsMatch
+                    confirmPassword.length > 0 && !passwordsMatch
                       ? "border-red-400 focus:border-red-400 focus:ring-red-400/20"
                       : passwordsMatch
                         ? "border-green-500 focus:border-green-500 focus:ring-green-500/20"
@@ -163,16 +139,10 @@ const NewPassword = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(
-                      !showConfirmPassword
-                    )
-                  }
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-neutral-400 transition-colors hover:text-neutral-700"
                   aria-label={
-                    showConfirmPassword
-                      ? "Hide password"
-                      : "Show password"
+                    showConfirmPassword ? "Hide password" : "Show password"
                   }
                 >
                   {showConfirmPassword ? (
@@ -184,18 +154,13 @@ const NewPassword = () => {
               </div>
 
               {/* Password mismatch message */}
-              {confirmPassword.length > 0 &&
-                !passwordsMatch && (
-                  <p className="text-xs text-red-500">
-                    Passwords do not match.
-                  </p>
-                )}
+              {confirmPassword.length > 0 && !passwordsMatch && (
+                <p className="text-xs text-red-500">Passwords do not match.</p>
+              )}
 
               {/* Password match message */}
               {passwordsMatch && (
-                <p className="text-xs text-green-600">
-                  Passwords match.
-                </p>
+                <p className="text-xs text-green-600">Passwords match.</p>
               )}
             </div>
 
@@ -217,9 +182,7 @@ const NewPassword = () => {
             <button
               type="submit"
               disabled={
-                !password ||
-                !confirmPassword ||
-                password !== confirmPassword
+                !password || !confirmPassword || password !== confirmPassword
               }
               className="h-11 w-full cursor-pointer rounded-[6px] bg-primary px-4 font-sans text-sm font-medium text-secondary transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
             >
@@ -237,11 +200,8 @@ const NewPassword = () => {
               Back to Login
             </a>
           </div>
-
         </div>
       </Card>
     </div>
   );
 };
-
-export default NewPassword;

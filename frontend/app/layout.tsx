@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@wrksz/themes";
 
 export const metadata: Metadata = {
   title: "Omnify",

@@ -1,1 +1,1 @@
-export const BACKENDAPI = ""
+export const BACKENDAPI = process.env.BACKENDAPI_URL;
