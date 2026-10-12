@@ -17,6 +17,9 @@ interface IChangePassword {
   // currentPassword: string;
   newPassword: string;
 }
+interface VerifyCode {
+  verify_otp: string;
+}
 // Registe api logic
 export const Register = async (req: Request<{}, {}, IUser>, res: Response) => {
   try {
@@ -123,8 +126,8 @@ export const Login = async (
     });
   }
 };
-// RestOtpSend
-export const Rest_Otp = async (
+// First process by sending email Api
+export const ForgotPassword = async (
   req: Request<{}, {}, Pick<IUser, 'email'>>,
   res: Response
 ) => {
@@ -132,7 +135,7 @@ export const Rest_Otp = async (
     // first check for the email is  persent in db .
     const { email } = req.body;
     if (!email) {
-      return res.status(409).json({
+      return res.status(404).json({
         sucess: false,
         message: 'All field are requuired',
       });
@@ -160,12 +163,29 @@ export const Rest_Otp = async (
       })
       .where(eq(users.id, user_present.id));
     // send email to user
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Ommnify <noreply@healvora.uzwal.me>',
       to: email,
       subject: 'Password Reset OTP',
       html: EmailTemplate(resetToken),
     });
+    // Invalidate the code if sending failed
+    if (error) {
+      await db
+        .update(users)
+        .set({
+          resetToken: null,
+          resetTokenExpire: null,
+        })
+        .where(eq(users.email, email));
+
+      console.error('Resend email error:', error);
+
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to send verification email',
+      });
+    }
   } catch (error) {
     console.log('Fail to send restToken', error);
     return res.status(500).json({
@@ -175,8 +195,145 @@ export const Rest_Otp = async (
     });
   }
 };
-// change a password
-export const PasswordChange = async (
+// verify-otp
+export const VerifyOtp = async (
+  req: Request<{}, {}, VerifyCode>,
+  res: Response
+) => {
+  try {
+    const { verify_otp } = req.body;
+    if (!verify_otp) {
+      return res.status(404).json({
+        success: false,
+        message: 'Verify code is missing',
+      });
+    }
+    // compare the code is match with db otp/token
+    const [user_code] = await db
+      .select()
+      .from(users)
+      .where(eq(users.resetToken, verify_otp));
+    //  Check whether the OTP exists
+    if (!user_code) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid verification code',
+      });
+    }
+    // ceheck wherthere otp is exptre or  not
+    if (
+      !user_code.resetTokenExpire ||
+      user_code.resetTokenExpire.getTime() <= Date.now()
+    ) {
+      return res.status(400).json({
+        sucess: false,
+        message: 'Verfication code has expired',
+      });
+    }
+    // 5. OTP is valid and has not expired
+    return res.status(200).json({
+      success: true,
+      message: 'OTP verified successfully',
+    });
+  } catch (error) {
+    console.error('OTP verification error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Internal server error',
+    });
+  }
+};
+
+export const ResendOtp = async (
+  req: Request<{}, {}, Pick<IUser, 'email'>>,
+  res: Response
+) => {
+  try {
+    const { email } = req.body;
+
+    // 1. Validate email
+    if (!email) {
+      return res.status(400).json({
+        success: false,
+        message: 'Email is required',
+      });
+    }
+
+    // 2. Find user
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+
+    if (!user) {
+      return res.status(200).json({
+        success: true,
+        message: 'If the account exists, an OTP will be sent.',
+      });
+    }
+
+    // 3. Generate new OTP
+    const otp = generateResetToken();
+
+    // 4. Set expiry to 10 minutes
+    const expiry = new Date(Date.now() + 10 * 60 * 1000);
+
+    // 5. Save OTP in database
+    await db
+      .update(users)
+      .set({
+        resetToken: otp,
+        resetTokenExpire: expiry,
+      })
+      .where(eq(users.email, email));
+
+    // 6. Send OTP email
+    const { error } = await resend.emails.send({
+      from: 'Omnify <noreply@your-verified-domain.com>',
+      to: [email],
+      subject: 'Your new Omnify verification code',
+      html: `
+        <h2>Omnify Verification</h2>
+        <p>Your new verification code is:</p>
+        <h1>${otp}</h1>
+        <p>This code expires in 10 minutes.</p>
+        <p>If you did not request this code, you can ignore this email.</p>
+      `,
+    });
+
+    if (error) {
+      // Invalidate the code if sending failed
+      await db
+        .update(users)
+        .set({
+          resetToken: null,
+          resetTokenExpire: null,
+        })
+        .where(eq(users.email, email));
+
+      console.error('Resend email error:', error);
+
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to send verification email',
+      });
+    }
+
+    // 7. Success response
+    return res.status(200).json({
+      success: true,
+      message: 'A new OTP has been sent to your email',
+    });
+  } catch (error) {
+    console.error('Resend OTP error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Internal server error',
+    });
+  }
+};
+
+// Rest-password
+export const ResetPassword = async (
   req: Request<{}, {}, IChangePassword>,
   res: Response
 ) => {
@@ -224,3 +381,4 @@ export const PasswordChange = async (
     });
   }
 };
+//

@@ -1,11 +1,22 @@
 import { Router } from 'express';
-import { Login, Register, Rest_Otp } from '../services/auth/auth';
+import {
+  Login,
+  Register,
+  VerifyOtp,
+  ForgotPassword,
+  ResetPassword,
+  ResendOtp,
+} from '../services/auth/auth';
 import { Middleware } from '../middleware';
 const router = Router();
 
-// auth route
+// Login and Register auth route
 router.post('/register', Register);
 router.post('/login', Login);
-router.patch('/password-change', Middleware);
-router.post('/reset-otp', Rest_Otp);
+// Password,Otp,Resend route
+router.post('/forget-password', ForgotPassword);
+router.post('/verify-otp', VerifyOtp);
+router.post('/resend-otp', ResendOtp);
+router.patch('/rest-password', ResetPassword);
+
 export default router;
