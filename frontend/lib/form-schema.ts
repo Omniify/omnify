@@ -1,13 +1,11 @@
-import * as z from "zod"
-
-
+import * as z from "zod";
 
 //User Login
-export const LoginSchema=z.object({
-    email:z.string().email({
-        message:"Please enter a valid email address"
-    }),
-     password: z
+export const LoginSchema = z.object({
+  email: z.string().email({
+    message: "Please enter a valid email address",
+  }),
+  password: z
     .string()
     .min(6, {
       message: "Password must be at least 6 characters",
@@ -24,18 +22,21 @@ export const LoginSchema=z.object({
     .refine((pw) => /[!@#$%^&*]/.test(pw), {
       message: "Password must include at least one special character",
     }),
-})
-
-
+});
+export const EmailScheam = z.object({
+  email: z.string().email({
+    message: "Please enter a valid email address",
+  }),
+});
 // User Register
-export const RegisterSchema=z.object({
-    username:z.string().min(3,{
-        message:"Username must be at least 3 charcters"
-    }),
-    email:z.string().email({
-        message:"Please enter a valid email address"
-    }),
-   password: z
+export const RegisterSchema = z.object({
+  fullname: z.string().min(3, {
+    message: "Username must be at least 3 charcters",
+  }),
+  email: z.string().email({
+    message: "Please enter a valid email address",
+  }),
+  password: z
     .string()
     .min(6, {
       message: "Password must be at least 6 characters",
@@ -52,4 +53,4 @@ export const RegisterSchema=z.object({
     .refine((pw) => /[!@#$%^&*]/.test(pw), {
       message: "Password must include at least one special character",
     }),
-})
+});

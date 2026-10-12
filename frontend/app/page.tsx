@@ -2,7 +2,7 @@ import { Control } from "@/components/landing-page/control";
 import Footer from "@/components/landing-page/footer";
 import { HeroSection } from "@/components/landing-page/hero-section";
 import { NavBar } from "@/components/landing-page/navabar";
-import { Screen } from "@/components/landing-page/screen";
+
 import { Tools } from "@/components/landing-page/tools";
 import { Works } from "@/components/landing-page/works";
 

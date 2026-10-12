@@ -1,18 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { MoveLeft } from "lucide-react";
 import { Card } from "../ui/card";
 
-const Otp = () => {
-  const [otp, setOtp] = useState<string[]>([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
+export const ResetOtp = () => {
+  const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -24,7 +17,7 @@ const Otp = () => {
   // Handle OTP input
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     const value = e.target.value;
 
@@ -48,7 +41,7 @@ const Otp = () => {
   // Handle backspace
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     if (e.key === "Backspace") {
       if (otp[index]) {
@@ -75,9 +68,7 @@ const Otp = () => {
   };
 
   // Handle paste
-  const handlePaste = (
-    e: React.ClipboardEvent<HTMLInputElement>
-  ) => {
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
 
     const pastedData = e.clipboardData
@@ -119,7 +110,6 @@ const Otp = () => {
     <div className="flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <Card className="w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
         <div className="p-6 sm:p-8">
-
           {/* Logo */}
           <div className="mb-8 flex items-center gap-2">
             <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[7px] border border-primary bg-primary">
@@ -131,11 +121,7 @@ const Otp = () => {
                 fill="currentColor"
                 className="text-background"
               >
-                <path
-                  stroke="none"
-                  d="M0 0h24v24H0z"
-                  fill="none"
-                />
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
 
                 <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 5a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0v-4a3 3 0 0 0-3-3m0 2a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1" />
               </svg>
@@ -153,22 +139,13 @@ const Otp = () => {
             </h2>
 
             <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-6 text-neutral-500 sm:text-[15px]">
-              We have sent a verification code to your email
-              address. Please enter the 6-digit code below to
-              continue.
-            </p>
-
-            <p className="mt-2 text-sm font-medium text-neutral-900">
-              you@example.com
+              We have sent a verification code to your email address. Please
+              enter the 6-digit code below to continue.
             </p>
           </div>
 
           {/* OTP Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
-
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* OTP Inputs */}
             <div className="flex justify-center gap-2 sm:gap-3">
               {otp.map((digit, index) => (
@@ -192,13 +169,13 @@ const Otp = () => {
 
             {/* Resend */}
             <div className="text-center">
-              <p className="text-sm text-neutral-500">
-                Didn't receive the code?
+              <p className="text-sm text-neutral-500 font-sans">
+                Didn&apos;t receive the code?
               </p>
 
               <button
                 type="button"
-                className="mt-1 cursor-pointer text-sm font-medium text-primary hover:underline"
+                className="mt-1 cursor-pointer text-sm font-sans  font-medium text-primary hover:underline"
               >
                 Resend code
               </button>
@@ -208,28 +185,24 @@ const Otp = () => {
             <button
               type="submit"
               disabled={otp.join("").length !== 6}
-              className="h-11 w-full cursor-pointer rounded-[6px] bg-primary px-4 font-sans text-sm font-medium text-secondary transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-11 w-full cursor-pointer rounded-[6px] bg-primary px-4 font-sans text-sm font-medium text-secondary transition-all duration-300  hover:bg-primary/90 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
             >
               Verify & Continue
             </button>
           </form>
 
           {/* Back */}
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6  flex justify-center items-center">
             <a
               href="/login"
-              className="flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-900"
+              className="flex items-center font-sans gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-900"
             >
-              <ArrowLeft size={16} />
+              <MoveLeft size={16} className="mt-0.5" />
               Back
             </a>
           </div>
-
         </div>
       </Card>
     </div>
   );
 };
-
-export default Otp;
-
