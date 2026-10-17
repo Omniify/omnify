@@ -214,20 +214,31 @@ export const RegisterPage = () => {
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
 
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    {...form.register("email")}
-                    className="h-10 w-full rounded-[6px] border border-neutral-200 bg-neutral-50 pl-10 pr-3 font-sans text-sm text-neutral-600 outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
+              <input
+               id="email"
+               type="email"
+               placeholder="you@example.com"
+               autoComplete="email"
+               {...form.register("email", {
+               onChange: (event) => {
+               const normalizedEmail = event.target.value.toLowerCase();
 
-                {form.formState.errors.email && (
-                  <p className="text-xs text-red-500 font-sans">
-                    {form.formState.errors.email.message}
-                  </p>
-                )}
+               form.setValue("email", normalizedEmail, {
+               shouldValidate: true,
+               shouldDirty: true,
+               });
+               },
+              })}
+               className="h-10 w-full rounded-[6px] border border-neutral-200 bg-neutral-50 pl-10 pr-3 font-sans text-sm text-neutral-600 outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
+              </div>
+
+               {form.formState.errors.email && (
+               <p className="text-xs text-red-500 font-sans">
+               {form.formState.errors.email.message}
+              </p>
+               )}
+               
               </div>
 
               {/* Password */}

@@ -2,9 +2,11 @@ import * as z from "zod";
 
 //User Login
 export const LoginSchema = z.object({
-  email: z.string().email({
-    message: "Please enter a valid email address",
-  }),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("Please enter a valid email address"),
   password: z
     .string()
     .min(6, {
@@ -28,14 +30,17 @@ export const EmailScheam = z.object({
     message: "Please enter a valid email address",
   }),
 });
+
 // User Register
 export const RegisterSchema = z.object({
   fullname: z.string().min(3, {
     message: "Username must be at least 3 charcters",
   }),
-  email: z.string().email({
-    message: "Please enter a valid email address",
-  }),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("Please enter a valid email address"),
   password: z
     .string()
     .min(6, {
