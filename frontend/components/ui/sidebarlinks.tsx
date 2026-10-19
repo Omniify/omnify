@@ -7,41 +7,45 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function SidebarNavLinks({
   items,
 }: {
-  items: {
-    title: string;
-    url: string;
-    icon?: React.ReactNode;
-  }[];
+  items: { title: string; url: string; icon: React.ReactNode }[];
 }) {
   const pathname = usePathname();
+
   return (
-    <SidebarGroup>
-      <SidebarGroupContent className="flex flex-col gap-2">
-        <SidebarMenu className=" mt-2 flex gap-3">
+    <SidebarGroup className="px-3 pt-2">
+      <SidebarGroupContent>
+        <SidebarMenu className="gap-2">
           {items.map((item) => {
-            const isActive = pathname === item.url;
+            // "/onboarding" is the Home route, so match it exactly
+            const isActive =
+              item.url === "/onboarding"
+                ? pathname === item.url
+                : pathname.startsWith(item.url);
 
             return (
-              <SidebarMenuItem key={item.title} className="">
+              <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
-                  className={`${isActive ? " cursor-pointer  bg-emerald-500 rounded border-emerald-400 text-white  duration-300 ease-in-out transition-all hover:bg-emerald-300 hover:border-emerald-300 hover:text-white/80" : "text-neutral-700  cursor-pointer"}`}
+                  isActive={isActive}
+                  tooltip={item.title}
+                  render={<Link href={item.url} />}
+                  className="h-10 gap-3 rounded-xl px-2 text-[15px] font-medium text-sidebar-foreground transition-colors duration-200 hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground"
                 >
-                  <Link
-                    href={item.url}
-                    className=" cursor-pointer flex items-center gap-2 w-full"
+                  <span
+                    className={
+                      isActive
+                        ? "flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-sidebar-primary text-sidebar-primary-foreground"
+                        : "flex size-6 shrink-0 items-center justify-center text-neutral-800"
+                    }
                   >
                     {item.icon}
-                    <span className="font-sans font-semibold text-[14px]">
-                      {item.title}
-                    </span>
-                  </Link>
+                  </span>
+                  <span className="font-sans text-[14px]">{item.title}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             );
