@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
 @custom-variant dark (&:is(.dark *));
 html {
   scroll-behavior: smooth;
@@ -27,11 +26,11 @@ html {
 
   /* Muted */
   --muted: oklch(0.955 0.018 155);
-  --muted-foreground: oklch(0.50 0.025 155);
+  --muted-foreground: oklch(0.5 0.025 155);
 
   /* Accent */
   --accent: oklch(0.91 0.055 155);
-  --accent-foreground: oklch(0.40 0.10 158);
+  --accent-foreground: oklch(0.4 0.1 158);
 
   /* Destructive */
   --destructive: oklch(0.63 0.22 25);
@@ -46,20 +45,23 @@ html {
   --chart-1: oklch(0.54 0.145 158);
   --chart-2: oklch(0.65 0.15 145);
   --chart-3: oklch(0.72 0.14 95);
-  --chart-4: oklch(0.60 0.12 190);
-  --chart-5: oklch(0.55 0.10 220);
+  --chart-4: oklch(0.6 0.12 190);
+  --chart-5: oklch(0.55 0.1 220);
 
   /* Sidebar */
-  --sidebar: oklch(0.985 0.008 155);
-  --sidebar-foreground: oklch(0.22 0.025 155);
+  /* Sidebar */
+  --sidebar: oklch(0.982 0.012 160); /* soft mint-white background */
+  --sidebar-foreground: oklch(0.3 0.02 160); /* nav text */
 
-  --sidebar-primary: oklch(0.54 0.145 158);
+  --sidebar-primary: oklch(
+    0.45 0.1 160
+  ); /* deep Omnify green (logo, icon chip) */
   --sidebar-primary-foreground: oklch(1 0 0);
 
-  --sidebar-accent: oklch(0.91 0.055 155);
-  --sidebar-accent-foreground: oklch(0.40 0.10 158);
+  --sidebar-accent: oklch(0.93 0.04 155); /* active + hover pill */
+  --sidebar-accent-foreground: oklch(0.38 0.09 160);
 
-  --sidebar-border: oklch(0.89 0.018 155);
+  --sidebar-border: oklch(0.93 0.015 155);
   --sidebar-ring: oklch(0.54 0.145 158);
 }
 
@@ -79,14 +81,14 @@ html {
 
   /* Secondary */
   --secondary: oklch(0.25 0.025 155);
-  --secondary-foreground: oklch(0.90 0.015 155);
+  --secondary-foreground: oklch(0.9 0.015 155);
 
   /* Muted */
   --muted: oklch(0.25 0.025 155);
   --muted-foreground: oklch(0.68 0.025 155);
 
   /* Accent */
-  --accent: oklch(0.30 0.055 155);
+  --accent: oklch(0.3 0.055 155);
   --accent-foreground: oklch(0.75 0.13 158);
 
   /* Destructive */
@@ -94,28 +96,28 @@ html {
   --destructive-foreground: oklch(1 0 0);
 
   /* Borders / Inputs */
-  --border: oklch(0.30 0.025 155);
+  --border: oklch(0.3 0.025 155);
   --input: oklch(0.25 0.025 155);
   --ring: oklch(0.62 0.15 158);
 
   /* Charts */
   --chart-1: oklch(0.62 0.15 158);
-  --chart-2: oklch(0.70 0.15 145);
+  --chart-2: oklch(0.7 0.15 145);
   --chart-3: oklch(0.75 0.14 95);
   --chart-4: oklch(0.65 0.12 190);
-  --chart-5: oklch(0.60 0.10 220);
+  --chart-5: oklch(0.6 0.1 220);
 
   /* Sidebar */
   --sidebar: oklch(0.19 0.02 155);
-  --sidebar-foreground: oklch(0.96 0.012 155);
+  --sidebar-foreground: oklch(0.94 0.012 155);
 
   --sidebar-primary: oklch(0.62 0.15 158);
   --sidebar-primary-foreground: oklch(0.12 0.02 155);
 
-  --sidebar-accent: oklch(0.25 0.04 155);
-  --sidebar-accent-foreground: oklch(0.90 0.015 155);
+  --sidebar-accent: oklch(0.27 0.045 155);
+  --sidebar-accent-foreground: oklch(0.88 0.06 155);
 
-  --sidebar-border: oklch(0.30 0.025 155);
+  --sidebar-border: oklch(0.28 0.025 155);
   --sidebar-ring: oklch(0.62 0.15 158);
 }
 
