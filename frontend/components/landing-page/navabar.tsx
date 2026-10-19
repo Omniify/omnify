@@ -65,7 +65,7 @@ export const NavBar = () => {
           {/* Wordmark */}
           <h1 className="text-[30px] text-neutral-900 font-semibold tracking-[-0.03em] ">
             Omin
-            <span className="text-primary">fy</span>
+            <span className="text-primary">Fy</span>
           </h1>
         </Link>
 
@@ -85,25 +85,23 @@ export const NavBar = () => {
         {/* Actions */}
 
         <div className="flex items-center gap-4 sm:gap-5">
-
-        {/* Login */}
-         <Link
+          {/* Login */}
+          <Link
             href="/login"
             className="group hidden items-center gap-1 rounded-md px-1.5 py-1.5 font-sans text-[15px] font-medium text-neutral-700 transition-all duration-300 sm:flex hover:text-primary"
-         >
+          >
             <span>Login</span>
-         </Link>
+          </Link>
 
-        {/* Get Started */}
+          {/* Get Started */}
           <Link
             href="/register"
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl  border border-primary/70 bg-primary px-2 py-1.5 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  "
           >
-        {/* Shine effect */}
+            {/* Shine effect */}
             <span className="absolute -left-20 top-0 h-full w-12 rotate-12 bg-white/80 blur-sm transition-all duration-700 group-hover:left-[120%]" />
-              Get started
+            Get started
           </Link>
-          
         </div>
       </nav>
     </header>

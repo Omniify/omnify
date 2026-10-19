@@ -17,13 +17,6 @@ export default function Home() {
       <Tools />
       <Footer />
     </div>
-    // <div className="w-full bg-foreground items-center  min-h-screen flex justify-center">
-    //   <div>
-    //     <p className=" text-md font-sans text-neutral-800 font-medium">
-    //       Omnify were all came togther one place{" "}
-    //     </p>
-    //   </div>
-    // </div>
   );
 }
 

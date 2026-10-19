@@ -10,16 +10,13 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { RegisterSchema } from "@/lib/form-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BACKENDAPI } from "@/types/url";
-import AppSnackbar from "@/components/ui/appbars";
-import type { AlertColor } from "@mui/material/Alert";
+
+import { toast } from "sonner";
 
 export const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [open, setOpen] = useState(false);
-  const [severity, setSeverity] = useState<AlertColor>("success");
+
   const router = useRouter();
 
   const form = useForm<z.output<typeof RegisterSchema>>({
@@ -48,21 +45,26 @@ export const RegisterPage = () => {
       });
 
       const result = await response.json();
+      // failure case: bad credentials, validation error, etc.
+      if (!response.ok || !result.success) {
+        toast.warning(result.message || "Registe failed, try again");
+        return;
+      }
+      // success
       if (response.ok && result.success) {
-        setMessage(result.message);
-        setOpen(true);
+        toast.success(result.message, {
+          className: "bg-green-300 text-white border-none",
+        });
 
         form.reset();
         router.push("/login");
         return;
       }
-      setMessage(result.message || "Login failed. Please try again.");
-      setOpen(true);
     } catch (error) {
       console.error("Register  error:", error);
-      setSeverity("error");
-      setMessage("Unable to Connect to server ");
-      setOpen(true);
+      toast.error("Fail to create a account", {
+        className: "bg-red-300 text-white border-none",
+      });
     } finally {
       setLoading(false);
     }
@@ -214,31 +216,31 @@ export const RegisterPage = () => {
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
 
-              <input
-               id="email"
-               type="email"
-               placeholder="you@example.com"
-               autoComplete="email"
-               {...form.register("email", {
-               onChange: (event) => {
-               const normalizedEmail = event.target.value.toLowerCase();
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    {...form.register("email", {
+                      onChange: (event) => {
+                        const normalizedEmail =
+                          event.target.value.toLowerCase();
 
-               form.setValue("email", normalizedEmail, {
-               shouldValidate: true,
-               shouldDirty: true,
-               });
-               },
-              })}
-               className="h-10 w-full rounded-[6px] border border-neutral-200 bg-neutral-50 pl-10 pr-3 font-sans text-sm text-neutral-600 outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-              </div>
+                        form.setValue("email", normalizedEmail, {
+                          shouldValidate: true,
+                          shouldDirty: true,
+                        });
+                      },
+                    })}
+                    className="h-10 w-full rounded-[6px] border border-neutral-200 bg-neutral-50 pl-10 pr-3 font-sans text-sm text-neutral-600 outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
 
-               {form.formState.errors.email && (
-               <p className="text-xs text-red-500 font-sans">
-               {form.formState.errors.email.message}
-              </p>
-               )}
-               
+                {form.formState.errors.email && (
+                  <p className="text-xs text-red-500 font-sans">
+                    {form.formState.errors.email.message}
+                  </p>
+                )}
               </div>
 
               {/* Password */}
@@ -330,12 +332,6 @@ export const RegisterPage = () => {
           </div>
         </div>
       </Card>
-      <AppSnackbar
-        open={open}
-        severity={severity}
-        message={message}
-        onClose={() => setOpen(false)}
-      />
     </>
   );
 };

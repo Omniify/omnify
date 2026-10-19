@@ -13,13 +13,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { BACKENDAPI } from "@/types/url";
 
 import AppSnackbar from "../ui/appbars";
-import type { AlertColor } from "@mui/material/Alert";
+import { toast } from "sonner";
+
 export const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [severity, setSeverity] = useState<AlertColor>("success");
-  const [message, setMessage] = useState("");
 
   const router = useRouter();
 
@@ -48,26 +46,29 @@ export const LoginPage = () => {
       });
 
       const result = await response.json();
-      // succes case
-      if (response.ok && result.success) {
-        if (result.token) {
-          localStorage.setItem("user_token", result.token);
-        }
-        setMessage(result.message);
-        setOpen(true);
-        form.reset();
-        router.push("/");
+
+      // failure case: bad credentials, validation error, etc.
+      if (!response.ok || !result.success) {
+        toast.warning(result.message || "Login failed, try again");
         return;
       }
 
-      // Error case
-      setMessage(result.message || "Login failed. Please try again.");
-      setOpen(true);
+      // success case
+      if (result.token) {
+        localStorage.setItem("user_token", result.token);
+      }
+      toast.success(result.message || "Logged in successfully");
+      form.reset();
+      router.push("/onboarding");
+      // if it fail to login
+      toast.warning(result.message || "Register fail  try again ", {
+        className: "bg-yellow-300 text-white border-none",
+      });
+      return;
     } catch (error) {
+      // Error case
       console.error("Login error:", error);
-      setSeverity("error");
-      setMessage("Unable to Login to sever.");
-      setOpen(true);
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -306,12 +307,6 @@ export const LoginPage = () => {
           </div>
         </div>
       </Card>
-      <AppSnackbar
-        open={open}
-        severity={severity}
-        message={message}
-        onClose={() => setOpen(false)}
-      />
     </>
   );
 };

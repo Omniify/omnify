@@ -1,11 +1,7 @@
-import React from 'react'
-
-const page = () => {
+export default function Page() {
   return (
-    <div className='m-20 bg-green-400'>
-      Uzwal
+    <div className=" flex justify-center min-h-screen  items-center font-semibold text-lg ">
+      This a areas where show things
     </div>
-  )
+  );
 }
-
-export default page
