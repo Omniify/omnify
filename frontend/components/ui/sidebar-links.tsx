@@ -34,7 +34,7 @@ export function SidebarNavLinks({
                   isActive={isActive}
                   tooltip={item.title}
                   render={<Link href={item.url} />}
-                  className="h-10 gap-3 rounded-xl  text-[15px] font-medium text-sidebar-foreground transition-colors duration-200 hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
+                  className="h-10 gap-3 rounded-2xl  text-[15px] font-medium text-sidebar-foreground transition-colors duration-200 hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
                 >
                   <span
                     className={

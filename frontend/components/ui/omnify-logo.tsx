@@ -93,7 +93,7 @@ export function OmnifyLogo({
       <OmnifyMark size={size} />
       {/* wordmark hides automatically when the sidebar collapses to icons */}
       <span
-        className="bg-gradient-to-b from-[#14935B] font-sans to-[#075C38] bg-clip-text   font-semibold leading-none tracking-tight text-transparent group-data-[collapsible=icon]:hidden"
+        className="bg-linear-to-b from-[#14935B] font-sans to-[#075C38] bg-clip-text   font-semibold leading-none tracking-tight text-transparent group-data-[collapsible=icon]:hidden"
         style={{ fontSize: size * 0.8 }}
       >
         Omnify

@@ -56,7 +56,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter className="p-2">
         <button
           onClick={toggleSidebar}
-          className="flex items-center  justify-between cursor-pointer rounded-lg px-2 py-1 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center"
+          className="flex items-center  justify-between cursor-pointer rounded-lg  px-2 py-1 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center"
         >
           <span className="text-[14px] font-sans font-medium group-data-[collapsible=icon]:hidden">
             Collapse
