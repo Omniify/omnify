@@ -9,7 +9,9 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      style={{ "--sidebar-width-icon": "4rem" } as React.CSSProperties}
+    >
       <AppSidebar />
 
       {/* Fixed-height column: nothing here can grow past the screen */}
@@ -22,7 +24,9 @@ export default function DashboardLayout({
           <main className="no-scrollbar min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
             {children}
           </main>
-          <RightPanel />
+          <aside className="no-scrollbar hidden w-80 shrink-0 overflow-y-auto border-l border-slate-200  p-2 xl:block">
+            <RightPanel />
+          </aside>
         </div>
       </div>
     </SidebarProvider>

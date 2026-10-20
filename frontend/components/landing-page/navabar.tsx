@@ -63,7 +63,7 @@ export const NavBar = () => {
           </div> */}
 
           {/* Wordmark */}
-          <h1 className="text-[30px] text-neutral-900 font-semibold tracking-[-0.03em] ">
+          <h1 className="text-[28px] text-neutral-900 font-sans font-semibold tracking-[-0.03em] ">
             Omin
             <span className="text-primary">Fy</span>
           </h1>

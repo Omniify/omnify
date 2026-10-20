@@ -1,7 +1,13 @@
+import { AccountCard } from "./account-card";
+import { ConnectedAppsCard } from "./connected-app-card";
+import { QuickActionsCard } from "./quick-actions-card";
+
 export function RightPanel() {
   return (
-    <aside className="no-scrollbar hidden w-80 shrink-0 overflow-y-auto border-l bg-white p-4 xl:block">
-      <p>Hello</p>
+    <aside className="hidden w-full max-w-[360px] shrink-0 flex-col gap-4 xl:flex">
+      <ConnectedAppsCard />
+      <QuickActionsCard />
+      <AccountCard name="Uzwal Gaihre" email="uzwal@example.com" />
     </aside>
   );
 }

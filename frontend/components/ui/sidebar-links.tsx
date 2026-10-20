@@ -18,11 +18,11 @@ export function SidebarNavLinks({
   const pathname = usePathname();
 
   return (
-    <SidebarGroup className="px-3 pt-2">
+    <SidebarGroup className="pt-2">
       <SidebarGroupContent>
         <SidebarMenu className="gap-2">
           {items.map((item) => {
-            // "/onboarding" is the Home route, so match it exactly
+            // "/onboarding" is the Home route
             const isActive =
               item.url === "/onboarding"
                 ? pathname === item.url
@@ -34,7 +34,7 @@ export function SidebarNavLinks({
                   isActive={isActive}
                   tooltip={item.title}
                   render={<Link href={item.url} />}
-                  className="h-10 gap-3 rounded-xl px-2 text-[15px] font-medium text-sidebar-foreground transition-colors duration-200 hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground"
+                  className="h-10 gap-3 rounded-xl  text-[15px] font-medium text-sidebar-foreground transition-colors duration-200 hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0!"
                 >
                   <span
                     className={
@@ -45,7 +45,9 @@ export function SidebarNavLinks({
                   >
                     {item.icon}
                   </span>
-                  <span className="font-sans text-[14px]">{item.title}</span>
+                  <span className="font-sans text-[14px] group-data-[collapsible=icon]:hidden">
+                    {item.title}
+                  </span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             );
