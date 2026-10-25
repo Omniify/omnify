@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Bell, Search, X, LayoutDashboard, MessageSquare } from "lucide-react";
+import { Bell, Search, X, MessageSquare } from "lucide-react";
 
 const searchablePages = [
   {
@@ -67,7 +66,7 @@ export function DashboardHeader() {
     ? searchablePages.filter((page) =>
         `${page.name} ${page.description} ${page.keywords}`
           .toLowerCase()
-          .includes(query)
+          .includes(query),
       )
     : [];
 
@@ -94,9 +93,7 @@ export function DashboardHeader() {
     router.push(href);
   }
 
-  function handleKeyDown(
-    event: React.KeyboardEvent<HTMLInputElement>
-  ) {
+  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape") {
       setIsOpen(false);
       setSearch("");
@@ -114,9 +111,7 @@ export function DashboardHeader() {
     if (event.key === "ArrowUp") {
       event.preventDefault();
       setIsOpen(true);
-      setActiveIndex(
-        (index) => (index - 1 + results.length) % results.length
-      );
+      setActiveIndex((index) => (index - 1 + results.length) % results.length);
     }
 
     if (event.key === "Enter") {
@@ -130,7 +125,7 @@ export function DashboardHeader() {
       <SidebarTrigger className="md:hidden" />
 
       {/* Functional Search */}
-      <div ref={searchRef} className="relative w-full max-w-sm">
+      <div ref={searchRef} className="relative w-full max-w-sm font-sans">
         <Search className="absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
 
         <Input
@@ -145,7 +140,7 @@ export function DashboardHeader() {
           placeholder="Search apps, files, or anything..."
           aria-label="Search dashboard pages"
           aria-expanded={isOpen && Boolean(query)}
-          className="h-8 rounded-2xl border border-slate-200 bg-slate-100 pl-9 pr-8 font-sans text-[10px] text-muted-foreground shadow-none placeholder:font-sans focus-visible:ring-0"
+          className="h-8 rounded-[9px] border border-slate-200 bg-slate-100 pl-9 pr-8 font-sans text-[10px] text-muted-foreground shadow-none placeholder:font-sans focus-visible:ring-0"
         />
 
         {search && (
@@ -163,16 +158,14 @@ export function DashboardHeader() {
         )}
 
         {isOpen && query && (
-          <div className="absolute left-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+          <div className="absolute left-0 font-sans top-full z-50 mt-1 w-full overflow-hidden  border border-slate-200 bg-white p-1.5 rounded-[12px] shadow-lg">
             {results.length > 0 ? (
               <>
-                <p className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="px-3 py-2 text-[10px] font-semibold  font-stretch-50% tracking-wider text-neutral-500">
                   Search results
                 </p>
 
                 {results.map((page, index) => {
-                  const Icon = page.icon;
-
                   return (
                     <Link
                       key={page.href}
@@ -182,21 +175,17 @@ export function DashboardHeader() {
                         setIsOpen(false);
                       }}
                       onMouseEnter={() => setActiveIndex(index)}
-                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
+                      className={`flex items-center gap-3 font-sans rounded-[10px] px-3 py-2.5 transition ${
                         activeIndex === index
-                          ? "bg-primary/10 text-primary"
-                          : "text-slate-700 hover:bg-slate-50"
+                          ? "bg-primary/10 text-primary  font-sans"
+                          : "text-slate-700 hover:bg-slate-50 font-sans"
                       }`}
                     >
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-100">
-                        <Icon className="size-4" />
-                      </span>
-
                       <span className="min-w-0">
-                        <span className="block text-xs font-semibold">
+                        <span className="block text-[14px] font-semibold font-sans">
                           {page.name}
                         </span>
-                        <span className="block truncate text-[10px] text-slate-500">
+                        <span className="block truncate text-[11px] text-slate-500 font-sans">
                           {page.description}
                         </span>
                       </span>
@@ -232,10 +221,7 @@ export function DashboardHeader() {
           </span>
         </button>
 
-        <button
-          type="button"
-          className="flex items-center gap-2 px-1.5 py-0.5"
-        >
+        <button type="button" className="flex items-center gap-2 px-1.5 py-0.5">
           <span className="flex size-6.5 items-center justify-center rounded-full bg-primary font-sans text-[12px] font-medium text-primary-foreground">
             U
           </span>

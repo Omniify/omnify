@@ -21,18 +21,22 @@ export const HeroSection = () => {
           </div>
           <Link
             href="/register"
-            className="group relative mt-2 inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border border-primary/70 bg-primary px-4 py-2 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  sm:text-[14px]"
+            className="group relative mt-2 inline-flex w-fit items-center gap-2 overflow-hidden rounded-[8px] border border-primary/70 bg-primary px-2 py-1 font-sans text-[12px] font-medium text-white shadow-sm transition-all duration-300  sm:text-[14px]"
           >
             {/* Hover background */}
             <span className="absolute inset-0 origin-left scale-x-0 bg-black/15 transition-transform duration-300 ease-out group-hover:scale-x-100" />
 
             {/* Button text */}
-            <span className="relative z-10">Bring It Together</span>
+            <span className="relative  text-[12px] z-10">
+              Bring It Together
+            </span>
 
             {/* Arrow */}
-             <span className="relative z-10 flex size-5 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
-             <ArrowRight size={14} />
-             </span>
+
+            <ArrowRight
+              size={15}
+              className="group-hover:translate-x-1 ease-in-out duration-300 delay-75"
+            />
 
             {/* Shine effect */}
             <span className="absolute -left-10 top-0 h-full w-8 rotate-12 bg-white/30 blur-sm transition-all duration-700 group-hover:left-[120%]" />

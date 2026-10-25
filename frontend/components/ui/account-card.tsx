@@ -1,7 +1,9 @@
+"use client";
 import { LogOut, Settings, User } from "lucide-react";
 import { PanelCard } from "./panel-card";
 import { LinkRow } from "./link-row";
 
+import { useRouter } from "next/navigation";
 type AccountCardProps = {
   name: string;
   email: string;
@@ -9,6 +11,15 @@ type AccountCardProps = {
 };
 
 export function AccountCard({ name, email, onLogout }: AccountCardProps) {
+  const router = useRouter();
+  // logout funtion
+  const handleLogout = () => {
+    localStorage.removeItem("user_token");
+
+    onLogout?.();
+    router.push("/");
+  };
+
   return (
     <PanelCard title="Account">
       <div className="mb-1 flex items-center gap-3 px-1 py-2">
@@ -41,7 +52,7 @@ export function AccountCard({ name, email, onLogout }: AccountCardProps) {
         <LinkRow
           variant="plain"
           tone="danger"
-          onClick={onLogout}
+          onClick={handleLogout}
           title="Log out"
           description="Sign out from Omnify"
           icon={<LogOut className="size-4 text-red-400/80" />}

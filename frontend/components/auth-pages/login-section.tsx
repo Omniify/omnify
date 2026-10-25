@@ -12,7 +12,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BACKENDAPI } from "@/types/url";
 
-import AppSnackbar from "../ui/appbars";
 import { toast } from "sonner";
 
 export const LoginPage = () => {

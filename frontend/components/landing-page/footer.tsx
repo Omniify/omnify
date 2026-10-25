@@ -32,19 +32,9 @@ const Footer = () => {
             <div>
               <Link
                 href="/register"
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white transition-all duration-500 "
+                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-[8px] bg-primary hover:bg-primary/70  px-3 py-1.5 text-sm font-medium text-white transition-all duration-500 "
               >
-                <span className="relative z-10 font-sans transition-transform duration-300 group-hover:-translate-x-0.5">
-                  Create your account
-                </span>
-
-              {/* Arrow */}
-                <span className="relative z-10 flex size-5 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:bg-white group-hover:text-primary">
-                  <ArrowRight size={14} />
-                </span>
-
-                {/* Shine effect */}
-                <span className="absolute -left-20 top-0 h-full w-12 rotate-12 bg-white/20 blur-sm transition-all duration-700 group-hover:left-[120%]" />
+                <span className=" font-sans">Make It Happen</span>
               </Link>
             </div>
           </div>

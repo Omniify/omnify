@@ -12,6 +12,7 @@ import {
   FileText,
   House,
   LayoutGrid,
+  Mail,
   MessageCircle,
   Settings,
 } from "lucide-react";
@@ -22,8 +23,13 @@ const navlinks = [
   { title: "Home", url: "/onboarding", icon: <House size={10} /> },
   { title: "Apps", url: "/onboarding/apps", icon: <LayoutGrid size={10} /> },
   {
+    title: "Gmail",
+    url: "/onboarding/gmail",
+    icon: <Mail size={10} />,
+  },
+  {
     title: "Messages",
-    url: "/onboarding/message",
+    url: "/onboarding/messages",
     icon: <MessageCircle size={10} />,
   },
   {
@@ -56,11 +62,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter className="p-2">
         <button
           onClick={toggleSidebar}
-          className="flex items-center  justify-between cursor-pointer rounded-lg  px-2 py-1 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center"
+          className="flex items-center  justify-between cursor-pointer rounded-[10px]  px-2 py-1 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center"
         >
-          <span className="text-[14px] font-sans font-medium group-data-[collapsible=icon]:hidden">
-            Collapse
-          </span>
+          <p className="text-[14px] font-sans  font-medium group-data-[collapsible=icon]:hidden">
+            Omnify
+          </p>
           <SidebarTrigger className="pointer-events-none" />
         </button>
       </SidebarFooter>
