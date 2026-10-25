@@ -140,6 +140,13 @@ export default function Page() {
   const [showConnectModal, setShowConnectModal] = useState(false);
   const [notice, setNotice] = useState("");
   const [activities, setActivities] = useState<Activity[]>(initialActivities);
+  // Keep a separate history so clearing the recent list doesn't erase past records.
+  const [activityHistory, setActivityHistory] =
+    useState<Activity[]>(initialActivities);
+  const [showAllActivities, setShowAllActivities] = useState(false);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
+
+  const INITIAL_ACTIVITY_COUNT = 5;
 
   const connectedCount = apps.filter((app) => app.connected).length;
 
@@ -168,18 +175,18 @@ export default function Page() {
       ),
     );
 
-    setActivities((current) => [
-      {
-        id: Date.now(),
-        app: app.name,
-        action: isConnecting
-          ? "was connected to your workspace"
-          : "was disconnected from your workspace",
-        time: "Just now",
-        connected: isConnecting,
-      },
-      ...current,
-    ]);
+    const newActivity: Activity = {
+      id: Date.now(),
+      app: app.name,
+      action: isConnecting
+        ? "was connected to your workspace"
+        : "was disconnected from your workspace",
+      time: "Just now",
+      connected: isConnecting,
+    };
+
+    setActivities((current) => [newActivity, ...current]);
+    setActivityHistory((current) => [newActivity, ...current]);
 
     setNotice(
       isConnecting
@@ -439,25 +446,46 @@ export default function Page() {
 
         {/* Recent Activity */}
         <section className="rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8 font-sans">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
                 Recent Activity
               </h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Keep track of what&apos;s happening in your workspace.
+                Keep track of what's happening in your workspace.
               </p>
             </div>
 
-            <div className="flex w-fit items-center gap-2 rounded-full bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary">
-              <Clock size={15} />
-              Latest updates
+            {/* Actions in the upper-right corner */}
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+              <button
+                onClick={() => setActivities([])}
+                disabled={activities.length === 0}
+                className="rounded-xl border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Clear Activity
+              </button>
+
+              <button
+                onClick={() => setShowHistoryModal(true)}
+                className="rounded-xl border border-neutral-200 px-3 py-2 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
+              >
+                Show History
+              </button>
+
+              <div className="flex w-fit items-center gap-2 rounded-full bg-primary/5 px-3 py-2 text-xs font-medium text-primary">
+                <Clock size={15} />
+                Latest updates
+              </div>
             </div>
           </div>
 
           <div className="mt-6 divide-y divide-neutral-100">
             {activities.length > 0 ? (
-              activities.map((activity) => (
+              (showAllActivities
+                ? activities
+                : activities.slice(0, INITIAL_ACTIVITY_COUNT)
+              ).map((activity) => (
                 <div
                   key={activity.id}
                   className="flex items-start gap-3 py-4 first:pt-0 last:pb-0 sm:gap-4"
@@ -483,7 +511,6 @@ export default function Page() {
                       </span>{" "}
                       {activity.action}
                     </p>
-
                     <p className="mt-1 text-xs text-neutral-400">
                       {activity.time}
                     </p>
@@ -503,11 +530,9 @@ export default function Page() {
             ) : (
               <div className="py-10 text-center">
                 <Clock size={28} className="mx-auto text-neutral-300" />
-
                 <p className="mt-3 text-sm font-semibold text-neutral-700">
                   No recent activity
                 </p>
-
                 <p className="mt-1 text-xs text-neutral-500">
                   Your app activity will appear here.
                 </p>
@@ -515,15 +540,119 @@ export default function Page() {
             )}
           </div>
 
-          {activities.length > 0 && (
+          {activities.length > INITIAL_ACTIVITY_COUNT && (
             <button
-              onClick={() => setActivities([])}
+              onClick={() => setShowAllActivities((current) => !current)}
               className="mt-5 w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-medium text-neutral-600 transition cursor-pointer hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
             >
-              Clear activity
+              {showAllActivities ? "Show Less" : "Show All"}
             </button>
           )}
         </section>
+
+        {/* Activity History Modal */}
+        {showHistoryModal && (
+          <div
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-neutral-950/40 p-4 backdrop-blur-sm"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                setShowHistoryModal(false);
+              }
+            }}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="activity-history-title"
+              className="w-full max-w-2xl rounded-3xl border border-neutral-200 bg-white p-5 shadow-2xl sm:p-7"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2
+                    id="activity-history-title"
+                    className="text-xl font-bold tracking-tight"
+                  >
+                    Activity History
+                  </h2>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    All activity records for this session.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowHistoryModal(false)}
+                  aria-label="Close activity history"
+                  className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="mt-5 max-h-[60vh] overflow-y-auto divide-y divide-neutral-100">
+                {activityHistory.length > 0 ? (
+                  activityHistory.map((activity) => (
+                    <div
+                      key={activity.id}
+                      className="flex items-start gap-3 py-4"
+                    >
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                          activity.connected
+                            ? "bg-emerald-50 text-emerald-600"
+                            : "bg-red-50 text-red-500"
+                        }`}
+                      >
+                        {activity.connected ? (
+                          <CheckCircle2 size={18} />
+                        ) : (
+                          <Unplug size={18} />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm text-neutral-700">
+                          <span className="font-semibold text-neutral-900">
+                            {activity.app}
+                          </span>{" "}
+                          {activity.action}
+                        </p>
+                        <p className="mt-1 text-xs text-neutral-400">
+                          {activity.time}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
+                          activity.connected
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-red-50 text-red-600"
+                        }`}
+                      >
+                        {activity.connected ? "Connected" : "Disconnected"}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <div className="py-10 text-center">
+                    <Clock size={28} className="mx-auto text-neutral-300" />
+                    <p className="mt-3 text-sm font-semibold text-neutral-700">
+                      No activity history
+                    </p>
+                    <p className="mt-1 text-xs text-neutral-500">
+                      New activity will appear here.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-5 flex justify-end border-t border-neutral-100 pt-4">
+                <button
+                  onClick={() => setShowHistoryModal(false)}
+                  className="rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Footer Note */}
         <p className="flex items-start gap-2 px-1 text-xs leading-5 text-neutral-500">
