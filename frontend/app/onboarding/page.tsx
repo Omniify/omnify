@@ -176,7 +176,7 @@ export default function Page() {
     );
 
     const newActivity: Activity = {
-      id: Date.now(),
+      id: activities.length + 1,
       app: app.name,
       action: isConnecting
         ? "was connected to your workspace"
@@ -452,7 +452,7 @@ export default function Page() {
                 Recent Activity
               </h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Keep track of what's happening in your workspace.
+                Keep track of what&apos;s happening in your workspace.
               </p>
             </div>
 
