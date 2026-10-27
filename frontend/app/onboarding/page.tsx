@@ -216,7 +216,7 @@ export default function Page() {
 
               {/* Greeting */}
               <h1 className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl lg:text-4xl">
-                Good morning, Uzwal Sir! 👋
+                Good morning, Sir! 👋
               </h1>
 
               {/* Description */}
@@ -461,17 +461,17 @@ export default function Page() {
               <button
                 onClick={() => setActivities([])}
                 disabled={activities.length === 0}
-                className="rounded-xl border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-2xl border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Clear Activity
               </button>
 
-              <button
+              {/* <button
                 onClick={() => setShowHistoryModal(true)}
                 className="rounded-xl border border-neutral-200 px-3 py-2 text-xs font-medium text-neutral-600 transition hover:bg-neutral-50"
               >
                 Show History
-              </button>
+              </button> */}
 
               <div className="flex w-fit items-center gap-2 rounded-full bg-primary/5 px-3 py-2 text-xs font-medium text-primary">
                 <Clock size={15} />
@@ -551,7 +551,7 @@ export default function Page() {
         </section>
 
         {/* Activity History Modal */}
-        {showHistoryModal && (
+        {/* {showHistoryModal && (
           <div
             className="fixed inset-0 z-[60] flex items-center justify-center bg-neutral-950/40 p-4 backdrop-blur-sm"
             onMouseDown={(event) => {
@@ -652,7 +652,7 @@ export default function Page() {
               </div>
             </div>
           </div>
-        )}
+        )} */}
 
         {/* Footer Note */}
         <p className="flex items-start gap-2 px-1 text-xs leading-5 text-neutral-500">
