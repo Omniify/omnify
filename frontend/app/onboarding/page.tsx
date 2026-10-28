@@ -85,8 +85,7 @@ const initialApps: AppItem[] = [
   {
     id: "upload file",
     name: "Upload File",
-    description:
-      "Keep your all documents safe, secured and encrypted in one place.",
+    description: "Keep your all documents safe, secured and encrypted in one place.",
     connected: true,
     color: "bg-blue-50 text-blue-600",
     icon: Files,
@@ -140,7 +139,9 @@ export default function Page() {
   const [showConnectModal, setShowConnectModal] = useState(false);
   const [notice, setNotice] = useState("");
   const [activities, setActivities] = useState<Activity[]>(initialActivities);
+
   // Keep a separate history so clearing the recent list doesn't erase past records.
+  
   const [activityHistory, setActivityHistory] =
     useState<Activity[]>(initialActivities);
   const [showAllActivities, setShowAllActivities] = useState(false);
@@ -387,7 +388,7 @@ export default function Page() {
                     {app.connected ? (
                       <>
                         <Link
-                          href="/messages"
+                          href="/onboarding/messages"
                           className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-[10px] bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary   hover:bg-primary ease-in-out duration-300 transition-all hover:text-white"
                         >
                           Continue
