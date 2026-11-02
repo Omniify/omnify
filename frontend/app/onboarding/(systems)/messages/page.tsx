@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Search, Send, ArrowLeft, CheckCheck, X } from "lucide-react";
+import { Search, Send, ArrowLeft, CheckCheck, X, Plus } from "lucide-react";
 
 const conversations = [
   {
@@ -218,7 +218,7 @@ export default function Page() {
               </h1>
             </div>
 
-            {/* <button
+            <button
               type="button"
               onClick={() => {
                 const name = window.prompt("Enter a contact name");
@@ -232,7 +232,7 @@ export default function Page() {
             >
               <Plus size={15} />
               New Message
-            </button> */}
+            </button>
           </div>
 
           {/* Search */}
@@ -363,7 +363,7 @@ export default function Page() {
                       {activeConversation.initials}
                     </div>
                     {activeConversation.online && (
-                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-25 border-white bg-emerald-500" />
                     )}
                   </div>
 
@@ -376,7 +376,7 @@ export default function Page() {
                     </p>
                   </div>
                 </div>
-                {/*Close buton for Chat message */}
+                {/*Close button for Chat message */}
                 <button
                   type="button"
                   onClick={() => {
@@ -415,7 +415,7 @@ export default function Page() {
                           <div
                             className={`min-w-0  wrap-break-word rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                               mine
-                                ? "rounded-br-sm bg-primary text-white"
+                                ? "rounded-br-sm bg-primary/90 text-white"
                                 : "rounded-bl-sm border border-neutral-200 bg-white text-neutral-700"
                             }`}
                           >

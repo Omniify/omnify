@@ -64,7 +64,7 @@ export const NavBar = () => {
 
           {/* Wordmark */}
           <h1 className="text-[28px] text-neutral-900 font-sans font-semibold tracking-[-0.03em] ">
-            Omin
+            Omni
             <span className="text-primary">Fy</span>
           </h1>
         </Link>
