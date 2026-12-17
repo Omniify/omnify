@@ -36,7 +36,7 @@ export const LoginPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/login", {
+      const response = await fetch(`${BACKENDAPI}/api/v1/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -55,15 +55,11 @@ export const LoginPage = () => {
       // success case
       if (result.token) {
         localStorage.setItem("user_token", result.token);
+        localStorage.setItem("workspace_account", JSON.stringify({id:result.user_presnet.id,email:result.user_presnet.email}));
       }
-      toast.success(result.message || "Logged in successfully");
+      toast.dismiss();
       form.reset();
-      router.push("/onboarding");
-      // if it fail to login
-      toast.warning(result.message || "Register fail  try again ", {
-        className: "bg-yellow-300 text-white border-none",
-      });
-      return;
+      router.replace("/onboarding");
     } catch (error) {
       // Error case
       console.error("Login error:", error);

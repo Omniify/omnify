@@ -1,9 +1,20 @@
-export default function Page() {
+"use client";
+import { Identity, useWorkspace } from "@/components/workspace";
+import Link from "next/link";
+export default function Profile() {
+  const { signOut } = useWorkspace();
   return (
-    <div className="flex justify-center min-h-screen  items-center">
-      <h1 className="text-lg font-sans font-medium ">
-        This a Profile sections places
-      </h1>
-    </div>
+    <section className="ws-panel ws-subpage">
+      <h1>Profile</h1>
+      <div className="ws-row">
+        <Identity />
+      </div>
+      <Link className="ws-row" href="/onboarding/settings">
+        Settings →
+      </Link>
+      <button className="ws-row" onClick={signOut}>
+        Log out
+      </button>
+    </section>
   );
 }

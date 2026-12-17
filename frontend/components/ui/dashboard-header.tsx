@@ -1,241 +1,174 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import {
+  ArrowUpRight,
+  Bell,
+  ChevronDown,
+  Menu,
+  Search,
+  LogOut,
+  Settings,
+  User,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Input } from "@/components/ui/input";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Bell, Search, X, MessageSquare } from "lucide-react";
-
-const searchablePages = [
-  {
-    name: "Messages",
-    description: "View your messages",
-    href: "/onboarding/messages",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-  {
-    name: "Gmail",
-    description: "View your email",
-    href: "/onboarding/gmail",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-  {
-    name: "Setting",
-    description: "setting",
-    href: "/onboarding/setting",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-  {
-    name: "App",
-    description: "View your apps",
-    href: "/onboarding/apps",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-  {
-    name: "Calender",
-    description: "View your calender",
-    href: "/onboarding/calender",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-  {
-    name: "Note",
-    description: "View your notes",
-    href: "/onboarding/notes",
-    icon: MessageSquare,
-    keywords: "chat inbox conversations",
-  },
-];
+import { isExternal, messages, searchApps } from "@/lib/workspace";
+import { Destination, Identity, useWorkspace } from "@/components/workspace";
+import { AppSidebar } from "./app-sidebar";
 
 export function DashboardHeader() {
-  const [search, setSearch] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-
+  const [query, setQuery] = useState("");
+  const [menu, setMenu] = useState<"search" | "account" | "unread">();
+  const [index, setIndex] = useState(0);
+  const results = searchApps(query);
+  const { signOut, chats } = useWorkspace();
+  const unread = chats.filter((c) => c.unread);
   const router = useRouter();
-  const searchRef = useRef<HTMLDivElement>(null);
-
-  const query = search.trim().toLowerCase();
-
-  const results = query
-    ? searchablePages.filter((page) =>
-        `${page.name} ${page.description} ${page.keywords}`
-          .toLowerCase()
-          .includes(query),
-      )
-    : [];
-
+  const box = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  function close() {
+    setMenu(undefined);
+    setQuery("");
+    setIndex(0);
+  }
   useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (
-        searchRef.current &&
-        !searchRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
+    function outside(e: PointerEvent) {
+      if (!box.current?.contains(e.target as Node)) close();
     }
-
-    document.addEventListener("mousedown", handleOutsideClick);
-
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
   }, []);
-
-  function openResult(href: string) {
-    setIsOpen(false);
-    setSearch("");
-    router.push(href);
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Escape") {
-      setIsOpen(false);
-      setSearch("");
-      return;
-    }
-
-    if (!results.length) return;
-
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setIsOpen(true);
-      setActiveIndex((index) => (index + 1) % results.length);
-    }
-
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setIsOpen(true);
-      setActiveIndex((index) => (index - 1 + results.length) % results.length);
-    }
-
-    if (event.key === "Enter") {
-      event.preventDefault();
-      openResult(results[activeIndex]?.href ?? results[0].href);
-    }
-  }
-
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b-2 border-slate-100 bg-white px-4 md:px-4">
-      <SidebarTrigger className="md:hidden" />
-
-      {/* Functional Search */}
-      <div ref={searchRef} className="relative w-full max-w-sm font-sans">
-        <Search className="absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
-
-        <Input
-          value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-            setActiveIndex(0);
-            setIsOpen(true);
+    <header
+      ref={box}
+      className="ws-top"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
+    >
+      <button
+        className="ws-mobile"
+        aria-label="Open navigation"
+        onClick={() => {
+          close();
+          dialog.current?.showModal();
+        }}
+      >
+        <Menu size={22} />
+      </button>
+      <dialog
+        className="ws-drawer"
+        ref={dialog}
+        aria-label="Navigation"
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <AppSidebar close={() => dialog.current?.close()} />
+      </dialog>
+      <div className="ws-lookup">
+        <Search size={17} />
+        <input
+          aria-label="Search apps"
+          placeholder="Search apps and shortcuts..."
+          value={query}
+          onFocus={() => setMenu("search")}
+          onChange={(e) => {
+            setMenu("search");
+            setIndex(0);
+            setQuery(e.target.value);
           }}
-          onFocus={() => setIsOpen(true)}
-          onKeyDown={handleKeyDown}
-          placeholder="Search apps, files, or anything..."
-          aria-label="Search dashboard pages"
-          aria-expanded={isOpen && Boolean(query)}
-          className="h-8 rounded-[9px] border border-slate-200 bg-slate-100 pl-9 pr-8 font-sans text-[10px] text-muted-foreground shadow-none placeholder:font-sans focus-visible:ring-0"
+          onKeyDown={(e) => {
+            if (!results.length) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              setIndex(
+                (index + (e.key === "ArrowDown" ? 1 : -1) + results.length) %
+                  results.length,
+              );
+            }
+            if (e.key === "Enter") {
+              const { href } = results[index] || results[0];
+              if (isExternal(href))
+                window.open(href, "_blank", "noopener,noreferrer");
+              else router.push(href);
+              close();
+            }
+          }}
         />
-
-        {search && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearch("");
-              setIsOpen(false);
-            }}
-            aria-label="Clear search"
-            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-slate-200"
-          >
-            <X className="size-3.5" />
-          </button>
-        )}
-
-        {isOpen && query && (
-          <div className="absolute left-0 font-sans top-full z-50 mt-1 w-full overflow-hidden  border border-slate-200 bg-white p-1.5 rounded-[12px] shadow-lg">
-            {results.length > 0 ? (
-              <>
-                <p className="px-3 py-2 text-[10px] font-semibold  font-stretch-50% tracking-wider text-neutral-500">
-                  Search results
-                </p>
-
-                {results.map((page, index) => {
-                  return (
-                    <Link
-                      key={page.href}
-                      href={page.href}
-                      onClick={() => {
-                        setSearch("");
-                        setIsOpen(false);
-                      }}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      className={`flex items-center gap-3 font-sans rounded-[10px] px-3 py-2.5 transition ${
-                        activeIndex === index
-                          ? "bg-primary/10 text-primary  font-sans"
-                          : "text-slate-700 hover:bg-slate-50 font-sans"
-                      }`}
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-[14px] font-semibold font-sans">
-                          {page.name}
-                        </span>
-                        <span className="block truncate text-[11px] text-slate-500 font-sans">
-                          {page.description}
-                        </span>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </>
+        {menu === "search" && query.trim() && (
+          <div className="ws-dropdown">
+            {results.length ? (
+              results.map((s, i) => (
+                <Destination
+                  key={s.href}
+                  href={s.href}
+                  onClick={close}
+                  className={index === i ? "ws-current" : ""}
+                >
+                  {s.name}
+                  {isExternal(s.href) && <ArrowUpRight size={14} />}
+                </Destination>
+              ))
             ) : (
-              <div className="px-3 py-6 text-center">
-                <Search className="mx-auto mb-2 size-5 text-slate-400" />
-                <p className="text-xs font-medium text-slate-700">
-                  No results found
-                </p>
-                <p className="mt-1 text-[10px] text-slate-500">
-                  Try searching for Dashboard or Messages.
-                </p>
-              </div>
+              <p>No matching apps</p>
             )}
           </div>
         )}
       </div>
-
-      {/* Notifications and Profile */}
-      <div className="ml-auto flex items-center gap-4">
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative rounded-full p-2 hover:bg-secondary"
-        >
-          <Bell className="size-5" />
-          <span className="absolute right-0.5 top-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] text-white">
-            9
-          </span>
-        </button>
-
-        <button type="button" className="flex items-center gap-2 px-1.5 py-0.5">
-          <span className="flex size-6.5 items-center justify-center rounded-full bg-primary font-sans text-[12px] font-medium text-primary-foreground">
-            U
-          </span>
-
-          <span className="hidden text-left leading-tight sm:block">
-            <span className="block font-sans text-[14px] font-medium">
-              User
-            </span>
-            <span className="block font-sans text-[12px] text-neutral-600">
-              user123@example.com
-            </span>
-          </span>
-        </button>
-      </div>
+      <button
+        className="ws-notify"
+        aria-label="Unread messages"
+        aria-expanded={menu === "unread"}
+        onClick={() => setMenu(menu === "unread" ? undefined : "unread")}
+      >
+        <Bell size={21} />
+        {!!unread.length && (
+          <b>{unread.reduce((sum, c) => sum + (c.unread || 0), 0)}</b>
+        )}
+      </button>
+      <button
+        className="ws-profile"
+        aria-label="Account menu"
+        aria-expanded={menu === "account"}
+        onClick={() => setMenu(menu === "account" ? undefined : "account")}
+      >
+        <Identity />
+        <ChevronDown size={16} />
+      </button>
+      {menu === "account" && (
+        <div className="ws-dropdown">
+          <Link onClick={close} href="/onboarding/profile">
+            <User size={17} />
+            Profile
+          </Link>
+          <Link onClick={close} href="/onboarding/settings">
+            <Settings size={17} />
+            Settings
+          </Link>
+          <button onClick={signOut}>
+            <LogOut size={17} />
+            Log out
+          </button>
+        </div>
+      )}
+      {menu === "unread" && (
+        <div className="ws-dropdown">
+          {unread.length ? (
+            unread.map((c) => (
+              <Link
+                key={c.id}
+                onClick={close}
+                href={messages + "?chat=" + c.id}
+              >
+                {c.name} · {c.unread} unread
+              </Link>
+            ))
+          ) : (
+            <p>No unread messages</p>
+          )}
+        </div>
+      )}
     </header>
   );
 }
