@@ -324,6 +324,9 @@ function Thread({
 }) {
   const [rows, setRows] = useState<Message[]>([]);
   const [more, setMore] = useState(false);
+  const [finding, setFinding] = useState(false);
+  const oldestLoaded = useRef<number | undefined>(undefined);
+
   const [online, setOnline] = useState(false);
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState("");
@@ -340,6 +343,10 @@ function Thread({
   const log = useRef<HTMLDivElement>(null);
   const retry = useRef({ key: "", uuid: "" });
   const last = rows.at(-1)?.id;
+  const visibleStart = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    visibleStart.current = rows[0]?.id;
+  }, [rows]);
   const focus = rows.find((m) => m.id === action?.id);
   const peer = person.id;
   const bottom = useRef(true);
@@ -352,8 +359,24 @@ function Thread({
       try {
         const data = await get<History>("messages/" + peer);
         if (current !== version) return;
-        setRows((old) => mergeHistory(old, data.messages));
-        setMore((old) => old || data.more);
+        // Refresh older pages too after an edit, a deletion or a long disconnect.
+        let messages = data.messages;
+        let hasOlder = data.more;
+        while (
+          hasOlder &&
+          oldestLoaded.current &&
+          messages[0]?.id > oldestLoaded.current
+        ) {
+          const page = await get<History>(
+            "messages/" + peer + "?before=" + messages[0].id,
+          );
+          if (current !== version) return;
+          messages = mergeHistory(page.messages, messages);
+          hasOlder = page.more;
+        }
+
+        setRows((old) => mergeHistory(old, messages));
+        setMore(hasOlder);
         setLoaded(true);
         setFailed(false);
       } catch {
@@ -361,6 +384,8 @@ function Thread({
       }
     }
     function watch() {
+      // On reconnect fetch back to the last visible window so no messages are skipped.
+      if (!oldestLoaded.current) oldestLoaded.current = visibleStart.current;
       socket.emit("watch", peer);
       refresh();
     }
@@ -393,7 +418,7 @@ function Thread({
   }, [peer, socket]);
   useEffect(() => {
     const box = log.current;
-    if (!box || !last) return;
+    if (!box || !last || finding) return;
     if (bottom.current) box.scrollTop = box.scrollHeight;
     function seen() {
       if (!box) return;
@@ -416,12 +441,14 @@ function Thread({
       box.removeEventListener("scroll", seen);
       document.removeEventListener("visibilitychange", seen);
     };
-  }, [last, peer, socket, connected]);
+  }, [last, peer, socket, connected, finding]);
   async function older() {
     try {
       const data = await get<History>(
         "messages/" + peer + "?before=" + rows[0].id,
       );
+      oldestLoaded.current = data.messages[0]?.id ?? rows[0].id;
+
       setRows((old) => mergeHistory(data.messages, old));
       setMore(data.more);
     } catch {
@@ -484,7 +511,17 @@ function Thread({
                   : "Offline"}
           </small>
         </span>
+        <button aria-label="Find messages" onClick={() => setFinding(!finding)}>
+          <Search />
+        </button>
       </header>
+      {finding && (
+        <FindMessages
+          peer={peer}
+          socket={socket}
+          close={() => setFinding(false)}
+        />
+      )}
       <div
         ref={log}
         className="history"
@@ -686,6 +723,98 @@ function Thread({
           </button>
         </form>
       </div>
+    </section>
+  );
+}
+
+function FindMessages({
+  peer,
+  socket,
+  close,
+}: {
+  peer: number;
+  socket: Socket;
+  close: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<History>();
+  const [failed, setFailed] = useState(false);
+  const term = query.trim();
+  useEffect(() => {
+    let active = true,
+      version = 0;
+    async function refresh(id = peer) {
+      if (!term || id !== peer) return;
+      const request = ++version;
+      try {
+        const data = await get<History>(
+          "messages/" + peer + "?search=" + encodeURIComponent(term),
+        );
+        if (active && version === request) {
+          setResults(data);
+          setFailed(false);
+        }
+      } catch {
+        if (active && version === request) setFailed(true);
+      }
+    }
+    const timer = setTimeout(refresh, 240);
+    socket.on("changed", refresh);
+    socket.on("connect", refresh);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      socket.off("changed", refresh);
+      socket.off("connect", refresh);
+    };
+  }, [term, peer, socket]);
+  return (
+    <section className="find-panel" aria-label="Message search">
+      <label className="search">
+        <Search size={18} />
+        <input
+          autoFocus
+          maxLength={200}
+          placeholder="Search this conversation"
+          value={query}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") close();
+          }}
+          onChange={(e) => {
+            if (e.target.value.trim() !== term) {
+              setResults(undefined);
+              setFailed(false);
+            }
+            setQuery(e.target.value);
+          }}
+        />
+        <button aria-label="Close search" onClick={close}>
+          <X size={18} />
+        </button>
+      </label>
+      {term &&
+        (failed ? (
+          <p>Search unavailable</p>
+        ) : !results ? (
+          <p>Searching…</p>
+        ) : !results.messages.length ? (
+          <p>No matching messages</p>
+        ) : (
+          <>
+            {results.more && <p>Showing the latest 50 matches</p>}
+            {results.messages
+              .slice()
+              .reverse()
+              .map((m) => (
+                <div key={m.id}>
+                  <small>
+                    {day(m.time)} · {clock(m.time)}
+                  </small>
+                  <p>{m.content}</p>
+                </div>
+              ))}
+          </>
+        ))}
     </section>
   );
 }
