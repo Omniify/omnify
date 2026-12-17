@@ -55,10 +55,11 @@ export const LoginPage = () => {
       // success case
       if (result.token) {
         localStorage.setItem("user_token", result.token);
+        localStorage.setItem("workspace_account", JSON.stringify({id:result.user_presnet.id,email:result.user_presnet.email}));
       }
-      toast.success(result.message || "Logged in successfully");
+      toast.dismiss();
       form.reset();
-      router.replace("/onboarding/messages");
+      router.replace("/onboarding");
     } catch (error) {
       // Error case
       console.error("Login error:", error);

@@ -3,9 +3,9 @@
   --muted: #62746f;
   --green: #087959;
   --rule: #e4ebe8;
-  height: 100dvh;
+  height: 100%;
   display: grid;
-  grid-template-columns: clamp(310px, 30vw, 418px) minmax(0, 1fr);
+  grid-template-columns: clamp(315px, 32vw, 485px) minmax(0, 1fr);
   color: var(--ink);
   font:
     15px/1.45 var(--font-sans, system-ui),
@@ -90,6 +90,16 @@
   & .inbox-title {
     justify-content: space-between;
     padding: 20px 21px 12px;
+  }
+  & .inbox-title button {
+    width: auto;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 550;
+  }
+  & .inbox-title h1 {
+    font-size: 23px;
   }
   & h1,
   & h2 {
@@ -207,8 +217,7 @@
   & .thread header small {
     color: var(--green);
   }
-  & .welcome,
-  & .history {
+  & .welcome {
     background-color: #f1f6f3;
     background-image: radial-gradient(#dde9e2 1px, transparent 1px);
     background-size: 19px 19px;
@@ -284,8 +293,12 @@
     padding: 9px 12px 6px;
     overflow-wrap: anywhere;
   }
+  & .line:not(.mine) article {
+    background: #f3f6f9;
+    box-shadow: none;
+  }
   & .mine article {
-    background: #d1f6df;
+    background: #daf6ec;
     border-radius: 15px 4px 15px 15px;
   }
   & article > span {
@@ -395,7 +408,7 @@
   & .back {
     display: none;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 740px) {
     grid-template-columns: 1fr;
     &.opened .contacts,
     &:not(.opened) .welcome {

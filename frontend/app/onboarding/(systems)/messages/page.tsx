@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useWorkspace } from "@/components/workspace";
 import { io, type Socket } from "socket.io-client";
 import {
   ArrowLeft,
   Check,
   CheckCheck,
-  LogOut,
   MessageCircle,
   MessageSquarePlus,
   MoreHorizontal,
@@ -68,7 +67,9 @@ async function get<T>(path: string): Promise<T> {
 export default function Chats() {
   const router = useRouter();
   const [me, setMe] = useState<Contact>();
-  const [chats, setChats] = useState<Contact[]>([]);
+  const { chats, setChats } = useWorkspace();
+  const params = useSearchParams();
+  const [request, setRequest] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Contact[]>([]);
   const [selected, setSelected] = useState<Contact>();
@@ -78,6 +79,25 @@ export default function Chats() {
   const [unread, setUnread] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
+  useEffect(() => {
+    const key = params.toString();
+    if (key === request) return;
+    const contact = chats.find((c) => c.id === Number(params.get("chat")));
+    if (params.has("chat") && !contact && !me) return;
+    const frame = requestAnimationFrame(() => {
+      setRequest(key);
+      if (contact) {
+        setSelected(contact);
+        setQuery("");
+        setUnread(false);
+      }
+      if (params.get("new") === "1") {
+        setSelected(undefined);
+        search.current?.focus();
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [chats, me, params, request]);
   useEffect(() => {
     const token = localStorage.getItem("user_token");
     if (!token) {
@@ -119,18 +139,13 @@ export default function Chats() {
       if (err.message === "Sign in again") router.replace("/login");
     });
     socket.on("changed", refresh);
-    const storage = (e: StorageEvent) => {
-      if (e.key === "user_token") location.reload();
-    };
-    window.addEventListener("storage", storage);
     refresh();
     return () => {
       version++;
       socket.removeAllListeners();
       socket.disconnect();
-      window.removeEventListener("storage", storage);
     };
-  }, [router]);
+  }, [router, setChats]);
   useEffect(() => {
     if (term.length < 2) return;
     let current = true;
@@ -161,33 +176,19 @@ export default function Chats() {
   return (
     <div className={"chat-app " + (selected ? "opened" : "")}>
       <section className="contacts">
-        <header>
-          <Link href="/onboarding" className="brand">
-            <MessageCircle size={22} /> Omnify
-          </Link>
-          <button
-            aria-label="Sign out"
-            title="Sign out"
-            onClick={() => {
-              connection?.disconnect();
-              localStorage.removeItem("user_token");
-              router.replace("/login");
-            }}
-          >
-            <LogOut />
-          </button>
-        </header>
         <div className="inbox-title">
-          <h1>Chats</h1>
+          <h1>Messages</h1>
           <button
-            aria-label="New chat"
+            aria-label="New message"
             title="New chat"
             onClick={() => {
+              setSelected(undefined);
+              setUnread(false);
               setQuery("");
               search.current?.focus();
             }}
           >
-            <MessageSquarePlus />
+            <MessageSquarePlus /> New message
           </button>
         </div>
         <label className="search">
