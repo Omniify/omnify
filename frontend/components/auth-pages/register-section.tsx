@@ -11,6 +11,7 @@ import { z } from "zod";
 import { RegisterSchema } from "@/lib/form-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { BACKENDAPI } from "@/types/url";
 import { toast } from "sonner";
 
 export const RegisterPage = () => {
@@ -36,7 +37,7 @@ export const RegisterPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch(" http://localhost:8000/api/v1/register", {
+      const response = await fetch(`${BACKENDAPI}/api/v1/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

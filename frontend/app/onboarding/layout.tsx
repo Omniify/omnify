@@ -1,3 +1,5 @@
+"use client";
+import { usePathname } from "next/navigation";
 import { AppSidebar } from "@/components/ui/app-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DashboardHeader } from "@/components/ui/dashboard-header";
@@ -8,6 +10,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  if (usePathname() === "/onboarding/messages") return children;
   return (
     <SidebarProvider
       style={{ "--sidebar-width-icon": "4rem" } as React.CSSProperties}

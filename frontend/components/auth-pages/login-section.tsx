@@ -36,7 +36,7 @@ export const LoginPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/login", {
+      const response = await fetch(`${BACKENDAPI}/api/v1/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -58,12 +58,7 @@ export const LoginPage = () => {
       }
       toast.success(result.message || "Logged in successfully");
       form.reset();
-      router.push("/onboarding");
-      // if it fail to login
-      toast.warning(result.message || "Register fail  try again ", {
-        className: "bg-yellow-300 text-white border-none",
-      });
-      return;
+      router.replace("/onboarding/messages");
     } catch (error) {
       // Error case
       console.error("Login error:", error);
