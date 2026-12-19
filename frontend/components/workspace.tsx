@@ -1,7 +1,12 @@
 "use client";
 import { createContext, useContext, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, MessageCircleMore } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  MessageCircleMore,
+  NotebookPen,
+} from "lucide-react";
 import { initials, type Contact } from "@/lib/chat";
 import { apps, isExternal } from "@/lib/workspace";
 
@@ -134,7 +139,7 @@ export function Mark({ id }: { id: string }) {
   };
   return (
     <span aria-hidden className="ws-mark">
-      {marks[id]}
+      {id === "notion" ? <NotebookPen color="#8b6c1f" /> : marks[id]}
     </span>
   );
 }

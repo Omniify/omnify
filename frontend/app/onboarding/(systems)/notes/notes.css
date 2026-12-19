@@ -1,0 +1,566 @@
+.notes-app {
+  max-width: 1420px;
+  margin: auto;
+  padding: 12px 8px 60px;
+  color: #233c35;
+}
+.notes-app button,
+.nt-editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px;
+  color: inherit;
+  font: inherit;
+}
+.notes-app button:disabled,
+.nt-editor button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.notes-app button:hover:not(:disabled),
+.nt-editor button:hover:not(:disabled) {
+  background: #183d2310;
+}
+.notes-app :is(button, input, select):focus-visible,
+.nt-editor :is(button, input, textarea, select):focus-visible {
+  outline: 2px solid #138365;
+  outline-offset: 2px;
+}
+.nt-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 24px;
+}
+.nt-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #6d8079;
+  font-weight: 650;
+}
+.nt-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 6px 0;
+}
+.nt-heading h1 svg {
+  color: #b0871e;
+  background: #fff0bd;
+  width: 43px;
+  height: 43px;
+  padding: 9px;
+  border-radius: 14px;
+}
+.nt-heading p {
+  color: #74867d;
+  font-size: 14px;
+}
+.notes-app .nt-primary,
+.nt-editor .nt-primary {
+  background: #08785b;
+  color: white;
+  padding: 10px 16px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.notes-app .nt-primary:hover:not(:disabled),
+.nt-editor .nt-primary:hover:not(:disabled) {
+  background: #045a45;
+}
+.nt-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nt-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e2eae5;
+  border-radius: 11px;
+  padding: 0 14px;
+  flex: 1;
+  color: #7a8782;
+}
+.nt-search input {
+  height: 44px;
+  flex: 1;
+  min-width: 0;
+  color: #294539;
+  outline: none;
+  font-size: 14px;
+}
+.notes-app select,
+.nt-editor select {
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1px solid #dce6df;
+  border-radius: 8px;
+  background: #fff;
+}
+.nt-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 30px;
+  flex-wrap: wrap;
+}
+.nt-tabs button {
+  padding: 9px 15px;
+  font-size: 13px;
+  color: #63776e;
+}
+.nt-tabs button[aria-pressed="true"] {
+  background: #dff3e9;
+  color: #076147;
+  font-weight: 600;
+}
+.nt-tabs select {
+  margin-left: auto;
+}
+.nt-tabs b {
+  font-size: 11px;
+  background: #d6a92a;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 20px;
+}
+.nt-capture {
+  max-width: 620px;
+  margin: 0 auto 36px;
+  background: #fff;
+  box-shadow: 0 3px 14px #0f372012;
+  border: 1px solid #dfe8e2;
+  display: flex;
+  border-radius: 12px;
+  padding: 6px 12px;
+  color: #617369;
+}
+.nt-capture button:first-child {
+  justify-content: flex-start;
+  flex: 1;
+  font-size: 16px;
+  padding: 12px;
+}
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.nt-grid.nt-list {
+  grid-template-columns: 1fr;
+  max-width: 850px;
+  margin: auto;
+}
+.nt-card {
+  border: 1px solid #122b201a;
+  border-radius: 14px;
+  padding: 18px 17px 10px;
+  box-shadow: 0 2px 5px #17312503;
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.15s;
+}
+.nt-card:hover {
+  box-shadow: 0 6px 19px #17312512;
+}
+.nt-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.nt-card h2 {
+  font-size: 17px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.nt-card .nt-open {
+  padding: 0;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+.nt-card .nt-preview {
+  white-space: pre-wrap;
+  text-align: left;
+  display: block;
+  padding: 12px 0 8px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.7;
+  max-height: 260px;
+  overflow: hidden;
+}
+.nt-card-top > button:last-child:not(.nt-open) {
+  padding: 2px;
+}
+.nt-card [aria-pressed="true"] {
+  color: #08785b;
+}
+.nt-items {
+  margin: 10px 0;
+  display: grid;
+  gap: 8px;
+}
+.nt-items label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+}
+.nt-items input {
+  margin-top: 4px;
+  accent-color: #08785b;
+  flex: none;
+}
+.nt-done {
+  text-decoration: line-through;
+  color: #7d887f;
+}
+.nt-items small,
+.nt-muted {
+  color: #7b897e;
+  font-size: 12px;
+}
+.nt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+.nt-chips :is(button, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 11px;
+  background: #173d2010;
+}
+.nt-chips .nt-due {
+  color: #a74b26;
+  background: #fff1dc;
+}
+.nt-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #294b2010;
+  margin-top: 14px;
+  padding-top: 6px;
+}
+.nt-card footer small {
+  font-size: 10px;
+  color: #7c897f;
+}
+.nt-card footer > div {
+  display: flex;
+}
+.nt-card footer button {
+  padding: 7px;
+}
+.nt-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 56px 18px;
+  gap: 12px;
+  color: #84938b;
+}
+.nt-empty h2 {
+  font-size: 21px;
+  color: #41584c;
+  font-weight: 550;
+}
+.nt-empty p {
+  font-size: 14px;
+}
+.nt-empty > svg {
+  color: #c8b570;
+}
+.nt-templates {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+.nt-templates button {
+  border: 1px solid #d9e5dd;
+  background: white;
+  font-size: 13px;
+}
+.nt-banner,
+.nt-error {
+  background: #fff2cf;
+  border: 1px solid #eed595;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.nt-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.nt-banner span {
+  flex: 1;
+}
+.nt-editor {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 36px);
+  border-radius: 18px;
+  border: 1px solid #4d645426;
+  box-shadow: 0 16px 80px #15342340;
+  padding: 0;
+  color: #273f32;
+  overflow: hidden;
+}
+.nt-editor[open] {
+  display: flex;
+  flex-direction: column;
+}
+.nt-editor::backdrop {
+  background: #10271e65;
+  backdrop-filter: blur(3px);
+}
+.nt-editor header,
+.nt-editor footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  flex: none;
+}
+.nt-editor header {
+  border-bottom: 1px solid #284b2010;
+  font-size: 12px;
+  color: #748477;
+}
+.nt-editor header > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  color: #405e4b;
+}
+.nt-editor header svg {
+  width: 19px;
+}
+.nt-title-input {
+  padding: 18px 26px 12px;
+  font-size: 23px;
+  font-weight: 600;
+  width: 100%;
+  outline: none;
+  flex: none;
+  min-width: 0;
+  background: transparent;
+}
+.nt-editor-scroll {
+  overflow-y: auto;
+  padding: 0 26px 12px;
+  min-height: 0;
+}
+.nt-editor textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 160px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  outline: none;
+  background: transparent;
+}
+.nt-editor-options {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 20px 0 6px;
+}
+.nt-editor-options label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  flex: 1;
+}
+.nt-editor-options input {
+  padding: 8px;
+  border: 1px solid #294b2020;
+  border-radius: 8px;
+  min-width: 0;
+  background: #ffffff60;
+}
+.nt-editor-options button {
+  font-size: 12px;
+}
+.nt-palette {
+  display: flex;
+  gap: 9px;
+  margin: 20px 0;
+}
+.nt-palette button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #4e695136;
+  padding: 3px;
+}
+.nt-palette [aria-pressed="true"] {
+  outline: 2px solid #08785b;
+  outline-offset: 2px;
+}
+.nt-label-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #284b2020;
+  background: #ffffff60;
+  border-radius: 9px;
+  padding: 2px 10px;
+  gap: 9px;
+}
+.nt-label-input input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  outline: none;
+  height: 35px;
+}
+.nt-label-input button {
+  font-size: 12px;
+}
+.nt-editor footer {
+  border-top: 1px solid #294b2010;
+}
+.nt-editor footer small {
+  margin-left: auto;
+  color: #869282;
+  font-size: 11px;
+}
+.nt-edit-items > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+}
+.nt-edit-items input[type="text"],
+.nt-edit-items input:not([type]) {
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  background: #ffffff40;
+}
+.nt-edit-items input[type="checkbox"] {
+  accent-color: #08785b;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-right: 6px;
+}
+.nt-edit-items button {
+  padding: 4px;
+}
+.nt-edit-items > button {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.nt-error button {
+  font-size: 12px;
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .notes-app {
+    padding: 8px 0 32px;
+  }
+  .nt-heading h1 {
+    font-size: 27px;
+  }
+  .nt-heading p {
+    font-size: 12px;
+  }
+  .nt-heading {
+    align-items: flex-start;
+  }
+  .nt-heading .nt-primary {
+    padding: 9px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .nt-tools {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nt-search {
+    flex-basis: 100%;
+  }
+  .nt-tools select {
+    margin-left: auto;
+  }
+  .nt-tabs {
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .nt-tabs button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  .nt-tabs select {
+    width: 100%;
+    margin-top: 5px;
+  }
+  .nt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .nt-card {
+    padding: 12px 10px 6px;
+  }
+  .nt-card h2 {
+    font-size: 15px;
+  }
+  .nt-card footer {
+    flex-wrap: wrap;
+  }
+  .nt-card footer small {
+    display: none;
+  }
+  .nt-card footer button {
+    padding: 5px;
+  }
+  .nt-card .nt-preview {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .nt-editor-scroll {
+    padding-inline: 17px;
+  }
+  .nt-title-input {
+    padding-inline: 17px;
+  }
+  .nt-editor header,
+  .nt-editor footer {
+    padding-inline: 12px;
+  }
+  .nt-editor :is(input, textarea) {
+    font-size: 16px;
+  }
+  .nt-editor .nt-title-input {
+    font-size: 21px;
+  }
+}

@@ -21,11 +21,12 @@ export const apps = [
   },
   {
     id: "notion",
-    name: "Notion",
-    hint: "Your workspace",
-    description: "Organize your notes, docs and projects.",
-    href: "https://www.notion.so/",
-    action: "Open notes",
+    name: "Notes",
+    hint: "Ideas and checklists",
+    description: "Capture ideas, make lists and organize your notes.",
+    href: home + "/notes",
+    action: "New note",
+    quick: home + "/notes?new=1",
   },
   {
     id: "drive",
