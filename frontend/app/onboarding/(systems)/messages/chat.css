@@ -345,6 +345,9 @@
     left: 0;
     top: 0;
     display: flex;
+    width: max-content;
+    white-space: nowrap;
+    overflow-wrap: normal;
     gap: 2px;
     background: white;
     padding: 5px;
@@ -357,12 +360,14 @@
     right: 0;
   }
   & .choices button {
+    flex: none;
     padding: 6px;
     font-size: 13px;
     border-radius: 6px;
     gap: 4px;
   }
   & .choices svg {
+    flex: none;
     width: 15px;
     height: 15px;
   }
