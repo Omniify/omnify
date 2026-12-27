@@ -58,6 +58,20 @@ def run(browser):
     expect(bob.locator("article")).to_contain_text("Hello from desktop")
     expect(alice.get_by_label("Read", exact=True)).to_be_visible()
     print("PASS search, realtime, unread, delivery and read receipts")
+    # An unsupported browser should see only usable controls.
+    bob.evaluate("""() => {
+      Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:undefined});
+      Object.defineProperty(window, 'Translator', {configurable:true, value:undefined});
+    }""")
+    bob.locator(".thread .language-button").click()
+    dialog = bob.locator(".reading-dialog")
+    expect(dialog.locator("p, input:disabled, input[value=device]")).to_have_count(0)
+    expect(dialog.locator("input[value=off]")).to_be_checked()
+    expect(dialog.locator("select")).to_be_visible()
+    if os.environ.get("TEST_SHOTS"):
+        bob.screenshot(path="/tmp/compact-language.png")
+    dialog.get_by_text("Save preferences").click()
+    expect(dialog).to_have_count(0)
     # Simulate browser models so CI never downloads packs or sends private text to a provider.
     bob.evaluate("""() => {
       Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:{
@@ -100,7 +114,7 @@ def run(browser):
     preferences("hi", "device")
     expect(bob.locator("article")).to_contain_text("नमस्ते")
     bob.locator(".thread .language-button").click()
-    expect(bob.locator(".reading-dialog [role=status]")).to_contain_text("this browser")
+    expect(bob.locator(".reading-dialog p")).to_have_count(0)
     expect(bob.locator(".reading-dialog select")).to_have_value("hi")
     bob.get_by_label("Close language settings").click()
     bob.unroute("**/api/v1/c/language", fail_settings)

@@ -489,6 +489,7 @@
       background: #0c292665;
     }
     & .reading-heading {
+      margin-bottom: 18px;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -538,7 +539,7 @@
     & legend {
       margin-bottom: 6px;
     }
-    & label:has(:checked) {
+    & fieldset label:has(:checked) {
       background: #eaf7f1;
     }
     & label:has(:disabled) {
