@@ -28,7 +28,12 @@ import {
   type Contact,
   type Message,
 } from "@/lib/chat";
-import { chatRequest as get, type Reading } from "@/lib/translation";
+import {
+  chatRequest as get,
+  type Reading,
+  readPreferences,
+  localReading,
+} from "@/lib/translation";
 import { LanguageButton, LanguageDialog, IncomingText } from "./translation";
 import "./chat.css";
 
@@ -63,13 +68,9 @@ export default function Chats() {
     if (!account || languageOpen) return;
     let current = true;
     const refresh = () =>
-      get<Reading>("language")
-        .then((data) => {
-          if (current) setReading(data);
-        })
-        .catch(() => {
-          if (current) setReading(undefined);
-        });
+      readPreferences(account).then((data) => {
+        if (current) setReading(data);
+      });
     void refresh();
     window.addEventListener("focus", refresh);
     return () => {
@@ -77,13 +78,10 @@ export default function Chats() {
       window.removeEventListener("focus", refresh);
     };
   }, [account, languageOpen]);
-  async function openLanguage() {
-    try {
-      if (!reading) setReading(await get<Reading>("language"));
-      setLanguageOpen(true);
-    } catch {
-      toast.error("Language settings unavailable. Try again later.");
-    }
+  function openLanguage() {
+    if (!account) return;
+    if (!reading) setReading(localReading(account));
+    setLanguageOpen(true);
   }
   const languageButton = (
     <LanguageButton reading={reading} open={openLanguage} />
@@ -196,8 +194,9 @@ export default function Chats() {
         );
   return (
     <div className={"chat-app " + (selected ? "opened" : "")}>
-      {languageOpen && reading && (
+      {languageOpen && reading && account && (
         <LanguageDialog
+          account={account}
           reading={reading}
           save={setReading}
           close={() => setLanguageOpen(false)}

@@ -4,6 +4,7 @@ export type Reading = {
   language: string;
   mode: "off" | "device" | "google";
   cloudAvailable: boolean;
+  localOnly?: boolean;
 };
 
 export const languages: Record<string, string> = {
@@ -33,6 +34,73 @@ export const languages: Record<string, string> = {
   ru: "Russian · Русский",
 };
 
+// Scope local preferences to the signed-in account, including on shared devices.
+// Cloud mode always requires fresh server consent and is never restored locally.
+const localKey = (account: number) => "omnify:reading:" + account;
+export function localReading(account: number): Reading {
+  try {
+    const value = JSON.parse(localStorage.getItem(localKey(account)) ?? "null");
+    if (
+      value &&
+      Object.hasOwn(languages, value.language) &&
+      (value.mode === "device" || value.mode === "off")
+    ) {
+      return {
+        language: value.language,
+        mode: value.mode,
+        localOnly: true,
+        cloudAvailable: false,
+      };
+    }
+  } catch {
+    /* Storage may be disabled or contain an older format. */
+  }
+  return {
+    language: "en",
+    mode: "off",
+    localOnly: true,
+    cloudAvailable: false,
+  };
+}
+
+export async function readPreferences(account: number): Promise<Reading> {
+  try {
+    const remote = await chatRequest<Reading>("language");
+    if (!remote.localOnly) {
+      // A previous offline opt-out must not silently re-enable cloud translation.
+      if (localStorage.getItem(localKey(account))) {
+        return {
+          ...localReading(account),
+          cloudAvailable: remote.cloudAvailable,
+        };
+      }
+      return remote;
+    }
+  } catch {
+    /* The original messages and browser translation remain available. */
+  }
+  return localReading(account);
+}
+
+export async function savePreferences(
+  account: number,
+  language: string,
+  mode: Reading["mode"],
+): Promise<Reading> {
+  try {
+    const result = await chatRequest<Reading>("language", "PATCH", {
+      language,
+      mode,
+    });
+    localStorage.removeItem(localKey(account));
+    return result;
+  } catch (error) {
+    if (mode === "google" || !localStorage.getItem("user_token")) throw error;
+    localStorage.setItem(localKey(account), JSON.stringify({ language, mode }));
+    return localReading(account);
+  }
+}
+
 export async function chatRequest<T>(
   path: string,
   method = "GET",
@@ -42,7 +110,8 @@ export async function chatRequest<T>(
   const response = await fetch(BACKENDAPI + "/api/v1/c/" + path, {
     method,
     cache: "no-store",
-    signal,
+    signal:
+      signal ?? (path === "language" ? AbortSignal.timeout(6500) : undefined),
     headers: {
       Authorization: "Bearer " + localStorage.getItem("user_token"),
       "Content-Type": "application/json",
