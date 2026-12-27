@@ -92,6 +92,20 @@ def run(browser):
     expect(bob.locator("article")).to_contain_text("Bonjour")
     preferences("fr", "off")
     expect(bob.locator("article")).to_contain_text("Hello from desktop")
+    # A missing settings table must not block the dialog or local translation.
+    def fail_settings(route):
+        route.fulfill(status=500, json={"message":"Service unavailable"},
+                      headers={"Access-Control-Allow-Origin": BASE})
+    bob.route("**/api/v1/c/language", fail_settings)
+    preferences("hi", "device")
+    expect(bob.locator("article")).to_contain_text("नमस्ते")
+    bob.locator(".thread .language-button").click()
+    expect(bob.locator(".reading-dialog [role=status]")).to_contain_text("this browser")
+    expect(bob.locator(".reading-dialog select")).to_have_value("hi")
+    bob.get_by_label("Close language settings").click()
+    bob.unroute("**/api/v1/c/language", fail_settings)
+    preferences("hi", "off")
+    expect(bob.locator("article")).to_contain_text("Hello from desktop")
     print("PASS incoming translation, original toggle, language changes and opt-out")
     bob.get_by_label("Message options").click()
     bob.get_by_role("button", name="Reply", exact=True).click()

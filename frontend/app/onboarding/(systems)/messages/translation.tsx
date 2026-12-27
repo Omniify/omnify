@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Languages, X } from "lucide-react";
 import type { Message } from "@/lib/chat";
 import {
@@ -7,6 +8,7 @@ import {
   onDevice,
   PackNeeded,
   prepareDetector,
+  savePreferences,
   supportsDevice,
   type Reading,
 } from "@/lib/translation";
@@ -38,10 +40,12 @@ export function LanguageButton({
 }
 
 export function LanguageDialog({
+  account,
   reading,
   save,
   close,
 }: {
+  account: number;
   reading: Reading;
   save: (next: Reading) => void;
   close: () => void;
@@ -62,7 +66,12 @@ export function LanguageDialog({
     setError("");
     try {
       if (mode === "device") await prepareDetector();
-      save(await chatRequest<Reading>("language", "PATCH", { mode, language }));
+      const next = await savePreferences(account, language, mode);
+      save(next);
+      if (next.localOnly)
+        toast(
+          "Saved in this browser. Save again when connected to sync your account.",
+        );
       close();
     } catch {
       setError(
@@ -96,6 +105,12 @@ export function LanguageDialog({
         Choose how you read incoming messages in all chats. Other people’s views
         stay the same.
       </p>
+      {reading.localOnly && (
+        <p role="status">
+          Using settings from this browser. Save again to try syncing with your
+          account.
+        </p>
+      )}
       <label>
         Read messages in
         <select
