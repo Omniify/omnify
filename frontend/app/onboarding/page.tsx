@@ -5,34 +5,45 @@ import { Cards, Mark, useWorkspace } from "@/components/workspace";
 import { RightPanel } from "@/components/ui/right-plane";
 import { greeting, messages } from "@/lib/workspace";
 
+// Tile centers and connectors share the illustration's 320 × 180 coordinate system.
+const connections = [
+  { id: "gmail", x: 37, y: 75, line: "C80 75 78 103 106 103" },
+  { id: "notion", x: 110, y: 36, line: "C110 71 139 54 139 92" },
+  { id: "drive", x: 207, y: 36, line: "C207 71 180 54 180 92" },
+  { id: "calendar", x: 282, y: 75, line: "C247 75 251 104 225 104" },
+  { id: "messages", x: 282, y: 135, line: "H225" },
+];
+
 function WelcomeArt() {
   return (
     <div aria-hidden className="ws-art">
       <svg viewBox="0 0 320 180" fill="none">
-        <path d="M20 180Q90 90 125 110T225 80T325 22V180" fill="#c7efdf" />
-        <path d="M143 180Q177 131 205 147T320 62V180" fill="#ade8d0" />
-        <g stroke="#82bfae" strokeWidth="1.3">
-          <path d="M160 143V44H108M172 116Q180 49 260 44M145 124Q123 72 32 72M177 115Q221 89 287 100M196 144H258" />
+        <path d="M0 180C98 44 165 152 320 15V180Z" fill="#c7efdf" />
+        <path d="M112 180C177 110 237 177 320 76V180Z" fill="#ade8d0" />
+        <g stroke="#77b9a5" strokeWidth="1.5">
+          {connections.map(({ id, x, y, line }) => (
+            <path key={id} d={`M${x} ${y} ${line}`} />
+          ))}
         </g>
         <rect
-          x="99"
-          y="85"
-          width="148"
-          height="82"
+          x="85"
+          y="86"
+          width="150"
+          height="78"
           rx="6"
           stroke="#134f43"
           strokeWidth="4"
           fill="#fbfffc"
         />
-        <path
-          d="M85 166H261Q259 175 245 175H102Q88 175 85 166"
-          fill="#195f50"
-        />
-        <path d="M151 166H194L191 170H154Z" fill="#8edcc6" />
-        <circle cx="173" cy="126" r="14" stroke="#04755e" strokeWidth="8" />
+        <path d="M71 163H249Q246 173 232 173H88Q74 173 71 163" fill="#195f50" />
+        <path d="M138 163H182L179 167H141Z" fill="#8edcc6" />
+        <circle cx="160" cy="125" r="14" stroke="#04755e" strokeWidth="8" />
       </svg>
-      {["gmail", "notion", "drive", "calendar", "messages"].map((id) => (
-        <span key={id}>
+      {connections.map(({ id, x, y }) => (
+        <span
+          key={id}
+          style={{ left: `${(x / 320) * 100}%`, top: `${(y / 180) * 100}%` }}
+        >
           <Mark id={id} />
         </span>
       ))}
@@ -48,7 +59,7 @@ export default function Home() {
         <section className="ws-welcome">
           <div>
             <h1>
-              {greeting(new Date().getHours())}, {user.name.split(/\s+/)[0]}! 👋
+              {greeting(new Date().getHours())}, {user.name.split(/\s+/)[0]}!&nbsp;👋
             </h1>
             <p>Everything you need, all in one place.</p>
           </div>

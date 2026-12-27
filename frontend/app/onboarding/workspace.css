@@ -305,7 +305,8 @@
   background: linear-gradient(112deg, #e9f9f2, #e6f7ee);
   overflow: hidden;
   min-height: 176px;
-  padding: 25px 33% 25px 28px;
+  --art-width: min(41%, 306px);
+  padding: 25px var(--art-width) 25px 28px;
   color: #0a4236;
 }
 .ws-welcome h1 {
@@ -323,42 +324,29 @@
   font-size: 16px;
 }
 .ws-art {
-  width: min(40%, 330px);
+  width: var(--art-width);
+  aspect-ratio: 320 / 180;
+  pointer-events: none;
   position: absolute;
   z-index: -1;
   bottom: 0;
   right: 0;
 }
+.ws-art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .ws-art > span {
+  transform: translate(-50%, -50%);
   position: absolute;
   display: grid;
   place-items: center;
-  width: 14%;
+  width: 13.125%;
   aspect-ratio: 1;
   background: white;
   border-radius: 25%;
   box-shadow: 0 4px 15px #0a635114;
-}
-.ws-art > span:nth-child(2) {
-  top: 22%;
-  left: 3%;
-}
-.ws-art > span:nth-child(3) {
-  top: 8%;
-  left: 31%;
-}
-.ws-art > span:nth-child(4) {
-  top: 8%;
-  left: 60%;
-}
-.ws-art > span:nth-child(5) {
-  top: 39%;
-  left: 81%;
-}
-.ws-art > span:nth-child(6) {
-  top: 67%;
-  left: 77%;
-  width: 12%;
 }
 .ws-mark {
   display: grid;
@@ -372,8 +360,8 @@
   height: 100%;
 }
 .ws-art .ws-mark {
-  width: 72%;
-  height: auto;
+  width: 68%;
+  height: 68%;
 }
 .ws-bubble {
   display: grid;
@@ -567,15 +555,13 @@
     padding: 12px;
   }
   .ws-welcome {
-    padding: 20px 29% 20px 18px;
+    --art-width: min(39%, 224px);
+    padding: 20px var(--art-width) 20px 18px;
     min-height: 132px;
   }
   .ws-welcome p {
     font-size: 13px;
     max-width: 200px;
-  }
-  .ws-art {
-    width: 37%;
   }
   .ws-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -627,11 +613,5 @@
 @media (max-width: 480px) {
   .ws-welcome h1 {
     font-size: 21px;
-  }
-  .ws-welcome {
-    padding-right: 16%;
-  }
-  .ws-welcome p {
-    max-width: 66%;
   }
 }
