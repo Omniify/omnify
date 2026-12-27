@@ -51,11 +51,16 @@ export function LanguageDialog({
   close: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [mode, setMode] = useState(reading.mode);
+  const device = supportsDevice();
+  const [mode, setMode] = useState<Reading["mode"]>(
+    (reading.mode === "device" && !device) ||
+      (reading.mode === "google" && !reading.cloudAvailable)
+      ? "off"
+      : reading.mode,
+  );
   const [language, setLanguage] = useState(reading.language);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const device = supportsDevice();
   useEffect(() => {
     const element = dialog.current!;
     element.showModal();
@@ -68,10 +73,7 @@ export function LanguageDialog({
       if (mode === "device") await prepareDetector();
       const next = await savePreferences(account, language, mode);
       save(next);
-      if (next.localOnly)
-        toast(
-          "Saved in this browser. Save again when connected to sync your account.",
-        );
+      if (next.localOnly) toast("Saved in this browser.");
       close();
     } catch {
       setError(
@@ -101,16 +103,6 @@ export function LanguageDialog({
           <X size={20} />
         </button>
       </div>
-      <p>
-        Choose how you read incoming messages in all chats. Other people’s views
-        stay the same.
-      </p>
-      {reading.localOnly && (
-        <p role="status">
-          Using settings from this browser. Save again to try syncing with your
-          account.
-        </p>
-      )}
       <label>
         Read messages in
         <select
@@ -127,53 +119,50 @@ export function LanguageDialog({
       </label>
       <fieldset disabled={busy}>
         <legend>Auto-translate</legend>
-        {(
-          [
-            ["off", "Off", "Always show the original text.", false],
-            [
-              "device",
-              "On this device",
-              device
-                ? "Uses browser language packs. A download may be needed."
-                : "Unavailable in this browser.",
-              !device,
-            ],
-            [
-              "google",
-              "Google Translate",
-              reading.cloudAvailable
-                ? "Sends visible incoming message text to Google for translation."
-                : "Cloud translation is not configured.",
-              !reading.cloudAvailable,
-            ],
-          ] as const
-        ).map(([value, name, note, disabled]) => (
-          <label key={value}>
+        <label>
+          <input
+            type="radio"
+            name="translation"
+            value="off"
+            checked={mode === "off"}
+            onChange={() => setMode("off")}
+          />
+          <span>
+            Off<small>Always show the original text.</small>
+          </span>
+        </label>
+        {device && (
+          <label>
             <input
               type="radio"
               name="translation"
-              value={value}
-              checked={mode === value}
-              disabled={disabled}
-              onChange={() => setMode(value)}
+              value="device"
+              checked={mode === "device"}
+              onChange={() => setMode("device")}
+            />
+            <span>On</span>
+          </label>
+        )}
+        {reading.cloudAvailable && (
+          <label>
+            <input
+              type="radio"
+              name="translation"
+              value="google"
+              checked={mode === "google"}
+              onChange={() => setMode("google")}
             />
             <span>
-              {name}
-              <small>{note}</small>
+              Translate with Google
+              <small>
+                Sends visible incoming message text to Google for translation.
+              </small>
             </span>
           </label>
-        ))}
+        )}
       </fieldset>
       {error && <p role="alert">{error}</p>}
-      <button
-        className="reading-save"
-        disabled={
-          busy ||
-          (mode === "device" && !device) ||
-          (mode === "google" && !reading.cloudAvailable)
-        }
-        onClick={apply}
-      >
+      <button className="reading-save" disabled={busy} onClick={apply}>
         {busy ? "Preparing…" : "Save preferences"}
       </button>
     </dialog>

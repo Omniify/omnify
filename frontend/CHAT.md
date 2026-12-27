@@ -11,9 +11,9 @@ The first version supports one-to-one text and emoji chats. No media upload, gro
 
 ## Reading a chat in your language
 
-Use the accompanying backend with the 0003_chat_translation.sql migration. In Messages, click the language icon next to your name or in the conversation header. Choose a reading language and mode, then save. Preferences follow your account. Only incoming text bubbles in the open conversation are translated. Search, quotes, previews and outgoing messages retain the original wording.
+Use the accompanying backend with the 0003_chat_translation.sql migration. In Messages, click the language icon next to your name or in the conversation header. Choose a reading language and mode, then save. Only available modes are shown. When account sync is unavailable, this browser stores the selected language and local mode separately for each account. Only incoming text bubbles in the open conversation are translated. Search, quotes, previews and outgoing messages retain the original wording.
 
-- On this device uses the browser's Language Detector and Translator APIs on HTTPS or localhost. Browser support and language pairs vary. Choose Download language pack if prompted. This mode never falls back to Google Cloud.
-- Google Translate requires server configuration documented in the backend CHAT.md. Opting in sends visible incoming text for translation. The attribution sprite comes from https://docs.cloud.google.com/static/translate/images/text-attribution.png.
+- On uses the browser's Language Detector and Translator APIs on HTTPS or localhost. Browser support and language pairs vary. Choose Download language pack if prompted. This mode never falls back to Google Cloud.
+- Translate with Google requires server configuration documented in the backend CHAT.md. Opting in sends visible incoming text for translation. The attribution sprite comes from https://docs.cloud.google.com/static/translate/images/text-attribution.png.
 - Choose Show original to check a translation or Off to stop translating. If translation fails, the original remains readable.
 - Verify with two test accounts and different preferences. The browser test substitutes deterministic local models. For a live check use a supported browser or configure the backend provider, then test a new message, an edit, a reload and a language change.
