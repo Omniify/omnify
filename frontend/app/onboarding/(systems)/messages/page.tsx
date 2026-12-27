@@ -28,6 +28,8 @@ import {
   type Contact,
   type Message,
 } from "@/lib/chat";
+import { chatRequest as get, type Reading } from "@/lib/translation";
+import { LanguageButton, LanguageDialog, IncomingText } from "./translation";
 import "./chat.css";
 
 const clock = (time: string) =>
@@ -51,22 +53,41 @@ function Avatar({ person }: { person: Contact }) {
   );
 }
 
-async function get<T>(path: string): Promise<T> {
-  const response = await fetch(BACKENDAPI + "/api/v1/c/" + path, {
-    headers: { Authorization: "Bearer " + localStorage.getItem("user_token") },
-    cache: "no-store",
-  });
-  if (response.status === 401) {
-    localStorage.removeItem("user_token");
-    location.replace("/login");
-    throw Error("Sign in again");
-  }
-  if (!response.ok) throw Error("Could not refresh messages");
-  return response.json();
-}
 export default function Chats() {
   const router = useRouter();
   const [me, setMe] = useState<Contact>();
+  const [reading, setReading] = useState<Reading>();
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const account = me?.id;
+  useEffect(() => {
+    if (!account || languageOpen) return;
+    let current = true;
+    const refresh = () =>
+      get<Reading>("language")
+        .then((data) => {
+          if (current) setReading(data);
+        })
+        .catch(() => {
+          if (current) setReading(undefined);
+        });
+    void refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      current = false;
+      window.removeEventListener("focus", refresh);
+    };
+  }, [account, languageOpen]);
+  async function openLanguage() {
+    try {
+      if (!reading) setReading(await get<Reading>("language"));
+      setLanguageOpen(true);
+    } catch {
+      toast.error("Language settings unavailable. Try again later.");
+    }
+  }
+  const languageButton = (
+    <LanguageButton reading={reading} open={openLanguage} />
+  );
   const { chats, setChats } = useWorkspace();
   const params = useSearchParams();
   const [request, setRequest] = useState<string | null>(null);
@@ -175,6 +196,13 @@ export default function Chats() {
         );
   return (
     <div className={"chat-app " + (selected ? "opened" : "")}>
+      {languageOpen && reading && (
+        <LanguageDialog
+          reading={reading}
+          save={setReading}
+          close={() => setLanguageOpen(false)}
+        />
+      )}
       <section className="contacts">
         <div className="inbox-title">
           <h1>Messages</h1>
@@ -274,11 +302,14 @@ export default function Chats() {
             </small>
           </span>
           {error && <button onClick={() => location.reload()}>Retry</button>}
+          {me && languageButton}
         </footer>
       </section>
       {selected && me && connection ? (
         <Thread
           key={selected.id}
+          languageButton={languageButton}
+          reading={reading}
           me={me}
           person={selected}
           socket={connection}
@@ -311,6 +342,8 @@ export default function Chats() {
 
 type History = { messages: Message[]; more: boolean };
 function Thread({
+  languageButton,
+  reading,
   person,
   me,
   socket,
@@ -318,6 +351,8 @@ function Thread({
   back,
 }: {
   person: Contact;
+  languageButton: React.ReactNode;
+  reading?: Reading;
   me: Contact;
   socket: Socket;
   connected: boolean;
@@ -436,9 +471,15 @@ function Thread({
         });
     }
     seen();
+    // Keep the latest bubble visible as translated lines change height.
+    const resize = new ResizeObserver(() => {
+      if (bottom.current) box.scrollTop = box.scrollHeight;
+    });
+    for (const child of Array.from(box.children)) resize.observe(child);
     box.addEventListener("scroll", seen);
     document.addEventListener("visibilitychange", seen);
     return () => {
+      resize.disconnect();
       box.removeEventListener("scroll", seen);
       document.removeEventListener("visibilitychange", seen);
     };
@@ -512,6 +553,7 @@ function Thread({
                   : "Offline"}
           </small>
         </span>
+        {languageButton}
         <button aria-label="Find messages" onClick={() => setFinding(!finding)}>
           <Search />
         </button>
@@ -560,6 +602,21 @@ function Thread({
                   )}
                   {m.deleted ? (
                     <em>Message deleted</em>
+                  ) : !mine &&
+                    reading &&
+                    reading.mode !== "off" &&
+                    /\p{L}/u.test(m.content) ? (
+                    <IncomingText
+                      key={[
+                        me.id,
+                        m.id,
+                        m.edited,
+                        reading.mode,
+                        reading.language,
+                      ].join(":")}
+                      message={m}
+                      reading={reading}
+                    />
                   ) : (
                     <span dir="auto">{m.content}</span>
                   )}
