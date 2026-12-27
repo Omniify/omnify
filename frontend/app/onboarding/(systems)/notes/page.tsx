@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLoader } from "@/components/ui/omnify-loader";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -327,7 +328,7 @@ export default function Notes() {
         </div>
       )}
       {loading ? (
-        <p className="nt-empty">Loading your notes…</p>
+        <OmnifyLoader variant="inline" label="Loading notes" />
       ) : failed ? (
         <div className="nt-empty">
           <p>Couldn’t refresh your notes.</p>

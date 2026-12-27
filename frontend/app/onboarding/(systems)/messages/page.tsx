@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLoader } from "@/components/ui/omnify-loader";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -577,7 +578,7 @@ function Thread({
         {failed ? (
           <button onClick={() => location.reload()}>Reload conversation</button>
         ) : !loaded ? (
-          <p className="hint">Loading messages…</p>
+          <OmnifyLoader variant="inline" label="Loading messages" />
         ) : !rows.length ? (
           <p className="hint">Say hello to {person.name}.</p>
         ) : (
