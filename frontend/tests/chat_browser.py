@@ -58,6 +58,41 @@ def run(browser):
     expect(bob.locator("article")).to_contain_text("Hello from desktop")
     expect(alice.get_by_label("Read", exact=True)).to_be_visible()
     print("PASS search, realtime, unread, delivery and read receipts")
+    # Simulate browser models so CI never downloads packs or sends private text to a provider.
+    bob.evaluate("""() => {
+      Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:{
+        availability: async () => 'available',
+        create: async () => ({ detect: async () => [{detectedLanguage:'en',confidence:0.98}] })
+      }});
+      Object.defineProperty(window, 'Translator', {configurable:true, value:{
+        availability: async () => 'available',
+        create: async ({targetLanguage}) => ({
+          translate: async text => targetLanguage === 'hi' ? 'नमस्ते' : 'Bonjour',
+          destroy: () => {}
+        })
+      }});
+    }""")
+    def preferences(language, mode):
+        bob.locator(".thread .language-button").click()
+        settings = bob.locator(".reading-dialog")
+        settings.locator("select").select_option(language)
+        settings.locator(f'input[value="{mode}"]').check()
+        if os.environ.get("TEST_SHOTS") and mode == "device":
+            bob.screenshot(path="/tmp/language.png")
+        settings.get_by_text("Save preferences").click()
+        expect(settings).to_have_count(0)
+    preferences("hi", "device")
+    expect(bob.locator("article")).to_contain_text("नमस्ते")
+    expect(alice.locator("article")).to_contain_text("Hello from desktop")
+    bob.get_by_text("Show original", exact=True).click()
+    expect(bob.locator("article")).to_contain_text("Hello from desktop")
+    bob.get_by_text("Show translation", exact=True).click()
+    expect(bob.locator("article")).to_contain_text("नमस्ते")
+    preferences("fr", "device")
+    expect(bob.locator("article")).to_contain_text("Bonjour")
+    preferences("fr", "off")
+    expect(bob.locator("article")).to_contain_text("Hello from desktop")
+    print("PASS incoming translation, original toggle, language changes and opt-out")
     bob.get_by_label("Message options").click()
     bob.get_by_role("button", name="Reply", exact=True).click()
     bob.get_by_placeholder("Type a message").fill("Hi from mobile")
