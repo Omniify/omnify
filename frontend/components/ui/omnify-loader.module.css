@@ -47,65 +47,133 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5em;
+  gap: 2px;
+}
+
+.symbol {
+  width: clamp(136px, 21vmin, 180px);
+  height: auto;
+  overflow: visible;
+  color: #19aa7d;
+}
+
+.name {
   font-size: clamp(32px, 5vmin, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  font-weight: 700;
+  padding-right: 0.055em;
 }
-.lockup img {
-  animation: breathe var(--cycle) ease-in-out var(--loops, infinite);
+.name span {
+  color: #09855f;
 }
-.dots {
-  display: flex;
-  gap: 0.15em;
+
+.spin {
+  transform-origin: 80px 80px;
+  animation: turn var(--cycle) cubic-bezier(0.55, 0, 0.25, 1)
+    var(--loops, infinite);
 }
-.dots i {
-  width: 0.17em;
-  height: 0.17em;
-  background: #009569;
-  border-radius: 50%;
-  animation: type var(--cycle) ease-in-out var(--loops, infinite);
+.arc {
+  stroke-dasharray: 79 221;
+  stroke-dashoffset: 39.5;
+  animation: contract var(--cycle) ease-in-out var(--loops, infinite);
 }
-.dots i:nth-child(2) {
-  animation-delay: calc(var(--cycle) * 0.07);
+.piece {
+  animation: gather var(--cycle) cubic-bezier(0.37, 0, 0.23, 1)
+    var(--loops, infinite);
 }
-.dots i:nth-child(3) {
-  animation-delay: calc(var(--cycle) * 0.14);
+.piece:nth-child(1) {
+  animation-delay: calc(var(--cycle) * -0.04);
+  --x: 3.71px;
+  --y: -16px;
 }
+.piece:nth-child(2) {
+  --x: 0px;
+  --y: 32px;
+}
+.piece:nth-child(3) {
+  animation-delay: calc(var(--cycle) * 0.04);
+  --x: -3.71px;
+  --y: -16px;
+}
+
+.ripples circle {
+  transform-origin: 80px 80px;
+  opacity: 0;
+  animation: ripple var(--cycle) ease-out var(--loops, infinite);
+}
+.ripples circle + circle {
+  animation-delay: calc(var(--cycle) * 0.085);
+}
+
 .inline {
   padding: 18px 0;
 }
 .inline .lockup {
   flex-direction: row;
-  gap: 10px;
+  gap: 6px;
   color: #496b62;
   font-size: 14px;
   font-weight: 500;
 }
-.inline img {
-  width: 24px;
-  height: 24px;
+.inline .symbol {
+  width: 44px;
 }
-@keyframes breathe {
-  0%,
-  100% {
-    transform: none;
-  }
-  30% {
-    transform: scale(0.9) rotate(-18deg);
-  }
-  60% {
-    transform: scale(1.06) rotate(5deg);
-  }
+.inline .ripples {
+  display: none;
 }
-@keyframes type {
+
+@keyframes turn {
   0%,
+  5% {
+    transform: rotate(-360deg);
+  }
   45%,
   100% {
-    transform: none;
-    opacity: 0.45;
+    transform: rotate(0);
   }
-  22% {
-    transform: translateY(-0.15em);
-    opacity: 1;
+}
+@keyframes contract {
+  0%,
+  8%,
+  93%,
+  100% {
+    stroke-dasharray: 79 221;
+    stroke-dashoffset: 39.5;
+  }
+  38%,
+  67% {
+    stroke-dasharray: 0.02 299.98;
+    stroke-dashoffset: 0.01;
+  }
+}
+@keyframes gather {
+  0%,
+  33%,
+  81%,
+  100% {
+    transform: translate(0, 0);
+  }
+  46%,
+  64% {
+    transform: translate(var(--x), var(--y));
+  }
+  54% {
+    transform: translate(var(--x), calc(var(--y) - 12px));
+  }
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.78);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.38;
+  }
+  40%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
   }
 }
 @keyframes reveal {
