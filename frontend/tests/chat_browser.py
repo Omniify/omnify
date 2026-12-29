@@ -43,6 +43,50 @@ def sign_in(browser, name, width):
     expect(page.get_by_role("status").filter(has_text="Connected")).to_be_visible()
     return page
 
+def check_mobile_thread(page, sender):
+    # Simulate a keyboard that resizes and then pans only the visual viewport.
+    draft = page.get_by_placeholder("Type a message")
+    draft.focus()
+    page.evaluate("""() => {
+      const vv = window.visualViewport;
+      Object.defineProperty(vv, 'height', {configurable:true, value:365});
+      vv.dispatchEvent(new Event('resize'));
+      Object.defineProperty(vv, 'offsetTop', {configurable:true, value:72});
+      vv.dispatchEvent(new Event('scroll'));
+    }""")
+    expect(page.locator(".ws-top")).to_be_hidden()
+    expect(page.locator(".show-person strong")).to_contain_text("Alice")
+    status = page.locator(".show-person small")
+    expect(status).to_have_text("Online")
+    sender.fill("typing a reply")
+    expect(status).to_have_text("typing…")
+    sender.fill("")
+    draft.fill("First line\nSecond line\nThird line\nFourth line")
+    page.wait_for_function("""() => {
+      const rect = s => document.querySelector('.thread ' + s).getBoundingClientRect();
+      const top = rect('header'), list = rect('.history'), bottom = rect('.composer');
+      return top.top === 72 && top.bottom === list.top && list.height > 0 &&
+        list.bottom === bottom.top && bottom.bottom === 437 &&
+        rect('textarea').bottom <= bottom.bottom && rect('textarea').top >= bottom.top;
+    }""")
+    if os.environ.get("TEST_SHOTS"):
+        page.screenshot(path="/tmp/keyboard.png", clip={"x":0,"y":72,"width":390,"height":365})
+    draft.fill("")
+    draft.blur()
+    page.evaluate("""() => {
+      const vv = window.visualViewport;
+      delete vv.height;
+      delete vv.offsetTop;
+      vv.dispatchEvent(new Event('resize'));
+    }""")
+    page.wait_for_function("""() => document.querySelector('.composer')
+        .getBoundingClientRect().bottom === window.innerHeight""")
+    page.get_by_label("Back to chats").click()
+    expect(page.locator(".ws-top")).to_be_visible()
+    page.locator(".people button").first.click()
+    expect(page.locator(".thread article").first).to_be_visible()
+    print("PASS mobile header, presence, keyboard pan, multiline draft and back navigation")
+
 def run(browser):
     alice = sign_in(browser, "Alice", 1320)
     bob = sign_in(browser, "Bobby", 390)
@@ -58,6 +102,7 @@ def run(browser):
     expect(bob.locator("article")).to_contain_text("Hello from desktop")
     expect(alice.get_by_label("Read", exact=True)).to_be_visible()
     print("PASS search, realtime, unread, delivery and read receipts")
+    check_mobile_thread(bob, field)
     # The language switch must work even when the browser lacks native AI.
     bob.evaluate("""() => {
       Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:undefined});
@@ -192,6 +237,7 @@ def run(browser):
     expect(alice.locator(".mine article").last.get_by_label("Read", exact=True)).to_be_visible()
     print("PASS offline message and automatic reconnect")
     alice.locator(".ws-sidebar nav").get_by_text("Home",exact=True).click()
+    expect(bob.locator(".thread header small")).to_have_text("Offline")
     expect(alice.locator(".ws-recent").first).to_contain_text("Bobby")
     alice.locator(".ws-recent").first.click()
     expect(alice.locator(".thread header")).to_contain_text("Bobby")

@@ -370,10 +370,32 @@ function Thread({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
+  const thread = useRef<HTMLElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const retry = useRef({ key: "", uuid: "" });
   const last = rows.at(-1)?.id;
   const visibleStart = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const element = thread.current;
+    const viewport = window.visualViewport;
+    if (!element || !viewport) return;
+
+    // Phone keyboards can shrink and pan the visible area without resizing
+    // the layout viewport. Leave pinch zoom under the browser's control.
+    function fit() {
+      if (!viewport || !element || viewport.scale !== 1) return;
+      element.style.setProperty("--thread-height", viewport.height + "px");
+      element.style.setProperty("--thread-top", viewport.offsetTop + "px");
+    }
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+    };
+  }, []);
+
   useEffect(() => {
     visibleStart.current = rows[0]?.id;
   }, [rows]);
@@ -440,7 +462,9 @@ function Thread({
       refresh();
     }
     function presence(p: { id: number; online: boolean }) {
-      if (p.id === peer) setOnline(p.online);
+      if (p.id !== peer) return;
+      setOnline(p.online);
+      if (!p.online) setTyping(false);
     }
     function signal(p: { id: number; active: boolean }) {
       if (p.id !== peer) return;
@@ -494,10 +518,12 @@ function Thread({
         });
     }
     seen();
-    // Keep the latest bubble visible as translated lines change height.
+    // Follow the latest bubble on keyboard, draft and translation resizes
+    // only when the reader was already at the bottom.
     const resize = new ResizeObserver(() => {
       if (bottom.current) box.scrollTop = box.scrollHeight;
     });
+    resize.observe(box);
     for (const child of Array.from(box.children)) resize.observe(child);
     box.addEventListener("scroll", seen);
     document.addEventListener("visibilitychange", seen);
@@ -559,7 +585,7 @@ function Thread({
     }
   }
   return (
-    <section className="thread">
+    <section className="thread" ref={thread}>
       <header>
         <button className="back" aria-label="Back to chats" onClick={back}>
           <ArrowLeft />
@@ -572,7 +598,7 @@ function Thread({
           <Avatar person={person} className="portrait" />
           <span className="summary">
             <strong>{person.name}</strong>
-            <small>
+            <small aria-live="polite">
               {person.blocked
                 ? "Blocked"
                 : person.unavailable

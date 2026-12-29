@@ -413,7 +413,8 @@
   & .back {
     display: none;
   }
-  @media (max-width: 740px) {
+  @media (max-width: 740px),
+    (max-width: 980px) and (pointer: coarse) and (orientation: landscape) {
     grid-template-columns: 1fr;
     &.opened .contacts,
     &:not(.opened) .welcome {
@@ -428,8 +429,38 @@
       display: flex;
       width: 30px;
     }
+    & .thread {
+      position: fixed;
+      inset-inline: 0;
+      top: var(--thread-top, 0px);
+      height: var(--thread-height, 100dvh);
+      background: white;
+      overflow: hidden;
+    }
+    & .thread header,
     & .composer {
-      padding-inline: 8px;
+      flex: none;
+    }
+    & .history {
+      min-height: 0;
+      padding-block: 6px 8px;
+    }
+    & .composer {
+      padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+    }
+    & .composer:focus-within {
+      padding-bottom: 7px;
+    }
+    & .emoji {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-bottom: 4px;
+    }
+    & .thread textarea {
+      max-height: clamp(46px, calc(var(--thread-height, 100dvh) * 0.25), 135px);
+    }
+    & .thread .find-panel {
+      max-height: max(68px, calc(var(--thread-height, 100dvh) * 0.32));
     }
     & form {
       gap: 4px;
@@ -438,6 +469,16 @@
     & input {
       font-size: 16px;
     }
+  }
+}
+
+@media (max-width: 740px),
+  (max-width: 980px) and (pointer: coarse) and (orientation: landscape) {
+  html:has(.chat-app.opened) {
+    overflow: hidden;
+  }
+  .ws-body:has(.chat-app.opened) > .ws-top {
+    display: none;
   }
 }
 
