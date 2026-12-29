@@ -1,0 +1,103 @@
+.editor {
+  max-width: 34rem;
+  min-width: 0;
+  padding: 22px 0;
+  border-bottom: 1px solid #deeae6;
+  color: #143731;
+}
+.editor h2,
+.identity,
+.handle,
+.editor button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor h2 {
+  font-weight: 650;
+  font-size: 18px;
+}
+.editor p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #56706a;
+}
+.editor p[role="alert"] {
+  color: #ad2c28;
+}
+.identity {
+  margin: 18px 0;
+  gap: 16px;
+}
+.identity button {
+  display: inline-flex;
+  margin-right: 6px;
+  padding: 9px 10px;
+  background: #ebf8f2;
+  border-radius: 9px;
+}
+.preview {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(70px, 16vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 24px;
+}
+.editor button {
+  font-weight: 600;
+  color: #076750;
+  justify-content: center;
+  min-height: 38px;
+}
+.editor button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.editor label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+.editor input:not([hidden]) {
+  font-weight: 400;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+}
+.editor label input,
+.handle {
+  background: white;
+  border: 1px solid #c9dcd6;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 6px;
+}
+.handle {
+  padding: 2px 12px;
+  gap: 4px;
+}
+.handle input {
+  outline: none;
+}
+.handle:focus-within,
+.editor label input:focus {
+  outline: 2px solid #179877;
+}
+.editor .save {
+  background: #087959;
+  color: white;
+  border-radius: 10px;
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 0 20px;
+}
+.details {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}

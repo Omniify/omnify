@@ -124,7 +124,7 @@ export default function DashboardLayout({
   }
   return (
     <WorkspaceContext.Provider
-      value={{ user, email, chats, setChats, pinned, toggle, signOut }}
+      value={{ user, setUser, email, chats, setChats, pinned, toggle, signOut }}
     >
       <div className="ws-shell">
         <aside className="ws-sidebar">

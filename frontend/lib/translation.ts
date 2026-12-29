@@ -124,7 +124,13 @@ export async function chatRequest<T>(
     throw Error("Sign in again");
   }
   if (response.status === 429) throw Error("Retry in a minute");
-  if (!response.ok) throw Error("Could not complete chat request");
+  if (!response.ok) {
+    if (path === "profile" || path.startsWith("blocks")) {
+      const failure = await response.json().catch(() => null);
+      if (failure?.message) throw Error(failure.message);
+    }
+    throw Error("Could not complete chat request");
+  }
   return response.json();
 }
 

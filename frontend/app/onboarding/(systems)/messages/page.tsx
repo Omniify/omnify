@@ -1,4 +1,5 @@
 "use client";
+import { Avatar } from "@/components/avatar";
 import { OmnifyLoader } from "@/components/ui/omnify-loader";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,6 +8,8 @@ import { useWorkspace } from "@/components/workspace";
 import { io, type Socket } from "socket.io-client";
 import {
   ArrowLeft,
+  Ban,
+  ShieldCheck,
   Check,
   CheckCheck,
   MessageCircle,
@@ -22,13 +25,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { BACKENDAPI } from "@/types/url";
-import {
-  initials,
-  mergeHistory,
-  status,
-  type Contact,
-  type Message,
-} from "@/lib/chat";
+import { mergeHistory, status, type Contact, type Message } from "@/lib/chat";
 import {
   chatRequest as get,
   type Reading,
@@ -46,19 +43,6 @@ const day = (time: string) =>
     day: "numeric",
     year: "numeric",
   });
-function Avatar({ person }: { person: Contact }) {
-  return (
-    <span
-      className="portrait"
-      style={{
-        background: ["#c9ede2", "#e4defe", "#fbe4c7", "#d3e7fa"][person.id % 4],
-      }}
-    >
-      {initials(person.name)}
-    </span>
-  );
-}
-
 export default function Chats() {
   const router = useRouter();
   const [me, setMe] = useState<Contact>();
@@ -139,7 +123,7 @@ export default function Chats() {
         setChats(data.chats);
         setError(false);
         for (const chat of data.chats)
-          if (chat.unread)
+          if (chat.unread && !chat.blocked && !chat.unavailable)
             socket.emit("receipt", { toUserId: chat.id, through: chat.last });
       } catch {
         if (current === version) setError(true);
@@ -223,7 +207,7 @@ export default function Chats() {
           <Search size={17} />
           <input
             ref={search}
-            placeholder="Search by name or exact email"
+            placeholder="Search by name, @ID or email"
             maxLength={255}
             value={query}
             onChange={(e) => {
@@ -261,12 +245,17 @@ export default function Chats() {
                 setUnread(false);
               }}
             >
-              <Avatar person={c} />
+              <Avatar person={c} className="portrait" />
               <span className="summary">
                 <strong>{c.name}</strong>
                 <small>
-                  {c.mine ? "You: " : ""}
-                  {c.preview || "Start a chat"}
+                  {c.blocked
+                    ? "Blocked"
+                    : c.unavailable
+                      ? "Messaging unavailable"
+                      : term || !c.preview
+                        ? "@" + c.handle
+                        : (c.mine ? "You: " : "") + c.preview}
                 </small>
               </span>
               <span className="stamp">
@@ -290,10 +279,11 @@ export default function Chats() {
           )}
         </div>
         <footer>
-          {me && <Avatar person={me} />}
+          {me && <Avatar person={me} className="portrait" />}
           <span className="summary">
             <strong>{me?.name || "Omnify"}</strong>
             <small role="status">
+              {me?.handle && "@" + me.handle + " · "}
               {error
                 ? "Connection interrupted · retrying"
                 : connected
@@ -340,11 +330,11 @@ export default function Chats() {
   );
 }
 
-type History = { messages: Message[]; more: boolean };
+type History = { messages: Message[]; more: boolean; person?: Contact };
 function Thread({
   languageButton,
   reading,
-  person,
+  person: initial,
   me,
   socket,
   connected,
@@ -358,6 +348,10 @@ function Thread({
   connected: boolean;
   back: () => void;
 }) {
+  const [person, setPerson] = useState(initial);
+  const restricted = !!(person.blocked || person.unavailable);
+  const details = useRef<HTMLDialogElement>(null);
+  const [changing, setChanging] = useState(false);
   const [rows, setRows] = useState<Message[]>([]);
   const [more, setMore] = useState(false);
   const [finding, setFinding] = useState(false);
@@ -385,6 +379,25 @@ function Thread({
   }, [rows]);
   const focus = rows.find((m) => m.id === action?.id);
   const peer = person.id;
+  async function toggleBlock() {
+    setChanging(true);
+    try {
+      const next = await get<Contact>(
+        "blocks/" + peer,
+        person.blocked ? "DELETE" : "PUT",
+      );
+      setPerson(next);
+      setAction(undefined);
+      setMenu(undefined);
+      setEmojis(false);
+      details.current?.close();
+      toast.success(next.blocked ? "Account blocked" : "Account unblocked");
+    } catch {
+      toast.error("Could not update this block. Try again.");
+    } finally {
+      setChanging(false);
+    }
+  }
   const bottom = useRef(true);
   useEffect(() => {
     let version = 0,
@@ -411,6 +424,7 @@ function Thread({
           hasOlder = page.more;
         }
 
+        if (data.person) setPerson(data.person);
         setRows((old) => mergeHistory(old, messages));
         setMore(hasOlder);
         setLoaded(true);
@@ -434,6 +448,13 @@ function Thread({
       setTyping(p.active);
       timer = setTimeout(() => setTyping(false), 2500);
     }
+    function relationship(id: number) {
+      if (id !== peer) return;
+      setOnline(false);
+      setTyping(false);
+      watch();
+    }
+    socket.on("relationship", relationship);
     socket.on("presence", presence);
     socket.on("typing", signal);
     socket.on("connect", watch);
@@ -444,6 +465,7 @@ function Thread({
       clearTimeout(timer);
       socket.off("changed", refresh);
       socket.off("connect", watch);
+      socket.off("relationship", relationship);
       socket.off("presence", presence);
       socket.off("typing", signal);
       if (socket.connected) {
@@ -462,7 +484,8 @@ function Thread({
       if (
         bottom.current &&
         document.visibilityState === "visible" &&
-        socket.connected
+        socket.connected &&
+        !restricted
       )
         socket.emit("receipt", {
           toUserId: peer,
@@ -483,7 +506,7 @@ function Thread({
       box.removeEventListener("scroll", seen);
       document.removeEventListener("visibilitychange", seen);
     };
-  }, [last, peer, socket, connected, finding]);
+  }, [last, peer, socket, connected, finding, restricted]);
   async function older() {
     try {
       const data = await get<History>(
@@ -498,7 +521,8 @@ function Thread({
     }
   }
   async function submit(remove?: number) {
-    if (!connected || sending || (!remove && !draft.trim())) return;
+    if (restricted || !connected || sending || (!remove && !draft.trim()))
+      return;
     const editing = action?.mode === "Edit";
     const key = JSON.stringify([peer, draft, action]);
     if (key !== retry.current.key)
@@ -540,24 +564,65 @@ function Thread({
         <button className="back" aria-label="Back to chats" onClick={back}>
           <ArrowLeft />
         </button>
-        <Avatar person={person} />
-        <span className="summary">
-          <strong>{person.name}</strong>
-          <small>
-            {!connected
-              ? "Reconnecting…"
-              : typing
-                ? "typing…"
-                : online
-                  ? "Online"
-                  : "Offline"}
-          </small>
-        </span>
+        <button
+          className="show-person"
+          onClick={() => details.current?.showModal()}
+          aria-label="View contact"
+        >
+          <Avatar person={person} className="portrait" />
+          <span className="summary">
+            <strong>{person.name}</strong>
+            <small>
+              {person.blocked
+                ? "Blocked"
+                : person.unavailable
+                  ? "Messaging unavailable"
+                  : !connected
+                    ? "Reconnecting…"
+                    : typing
+                      ? "typing…"
+                      : online
+                        ? "Online"
+                        : "Offline"}
+            </small>
+          </span>
+        </button>
         {languageButton}
         <button aria-label="Find messages" onClick={() => setFinding(!finding)}>
           <Search />
         </button>
+        <button
+          title={person.blocked ? "Unblock user" : "Block user"}
+          aria-label={person.blocked ? "Unblock user" : "Block user"}
+          onClick={() => details.current?.showModal()}
+        >
+          {person.blocked ? <ShieldCheck /> : <Ban />}
+        </button>
       </header>
+      <dialog
+        className="contact-card"
+        aria-labelledby="contact-title"
+        ref={details}
+      >
+        <button
+          className="dismiss-contact"
+          aria-label="Close contact"
+          onClick={() => details.current?.close()}
+        >
+          <X size={20} />
+        </button>
+        <Avatar person={person} className="portrait" />
+        <h2 id="contact-title">{person.name}</h2>
+        <p>@{person.handle}</p>
+        <p>
+          {person.blocked
+            ? "You blocked this account. Your chat history is still here."
+            : "Blocking stops messages, typing and online status in both directions. Your chat history stays here."}
+        </p>
+        <button disabled={changing} onClick={toggleBlock}>
+          {person.blocked ? "Unblock account" : "Block account"}
+        </button>
+      </dialog>
       {finding && (
         <FindMessages
           peer={peer}
@@ -637,7 +702,7 @@ function Thread({
                       </span>
                     )}
                   </small>
-                  {!m.deleted && (
+                  {!restricted && !m.deleted && (
                     <button
                       aria-label="Message options"
                       className="options"
@@ -649,7 +714,7 @@ function Thread({
                       <MoreHorizontal size={16} />
                     </button>
                   )}
-                  {menu === m.id && !m.deleted && (
+                  {!restricted && menu === m.id && !m.deleted && (
                     <div className="choices">
                       <button
                         onClick={() => {
@@ -693,94 +758,109 @@ function Thread({
           );
         })}
       </div>
-      <div className="composer">
-        {action && (
-          <div className="context">
-            <strong>{action.mode}</strong>
-            <span>{focus?.deleted ? "Message deleted" : focus?.content}</span>
-            <button
-              aria-label="Cancel"
-              onClick={() => {
-                if (action.mode === "Edit") setDraft("");
-                setAction(undefined);
-              }}
-            >
-              <X />
-            </button>
-          </div>
-        )}
-        {emojis && (
-          <div className="emoji">
-            {[
-              "🙂",
-              "😂",
-              "😍",
-              "🥳",
-              "❤️",
-              "🔥",
-              "👍",
-              "👏",
-              "🙏",
-              "✨",
-              "🤔",
-              "👋",
-            ].map((e) => (
+      {restricted ? (
+        <div className="block-notice">
+          {person.blocked ? (
+            <>
+              You blocked this account.{" "}
+              <button onClick={() => details.current?.showModal()}>
+                Unblock
+              </button>
+            </>
+          ) : (
+            "Messaging unavailable"
+          )}
+        </div>
+      ) : (
+        <div className="composer">
+          {action && (
+            <div className="context">
+              <strong>{action.mode}</strong>
+              <span>{focus?.deleted ? "Message deleted" : focus?.content}</span>
               <button
-                key={e}
+                aria-label="Cancel"
                 onClick={() => {
-                  setDraft((draft + e).slice(0, 4000));
-                  setEmojis(false);
-                  input.current?.focus();
+                  if (action.mode === "Edit") setDraft("");
+                  setAction(undefined);
                 }}
               >
-                {e}
+                <X />
               </button>
-            ))}
-          </div>
-        )}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
-        >
-          <button
-            type="button"
-            aria-label="Emoji"
-            onClick={() => setEmojis(!emojis)}
-          >
-            <Smile />
-          </button>
-          <textarea
-            ref={input}
-            rows={1}
-            maxLength={4000}
-            placeholder="Type a message"
-            readOnly={sending}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault();
-                submit();
-              }
+            </div>
+          )}
+          {emojis && (
+            <div className="emoji">
+              {[
+                "🙂",
+                "😂",
+                "😍",
+                "🥳",
+                "❤️",
+                "🔥",
+                "👍",
+                "👏",
+                "🙏",
+                "✨",
+                "🤔",
+                "👋",
+              ].map((e) => (
+                <button
+                  key={e}
+                  onClick={() => {
+                    setDraft((draft + e).slice(0, 4000));
+                    setEmojis(false);
+                    input.current?.focus();
+                  }}
+                >
+                  {e}
+                </button>
+              ))}
+            </div>
+          )}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
             }}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value);
-              socket.volatile.emit("typing", !!e.target.value);
-            }}
-          />
-          <button
-            aria-label="Send"
-            disabled={!connected || !draft.trim() || sending}
           >
-            {action?.mode === "Edit" ? <Check /> : <SendHorizontal />}
-          </button>
-        </form>
-      </div>
+            <button
+              type="button"
+              aria-label="Emoji"
+              onClick={() => setEmojis(!emojis)}
+            >
+              <Smile />
+            </button>
+            <textarea
+              ref={input}
+              rows={1}
+              maxLength={4000}
+              placeholder="Type a message"
+              readOnly={sending}
+              onKeyDown={(e) => {
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey &&
+                  !e.nativeEvent.isComposing
+                ) {
+                  e.preventDefault();
+                  submit();
+                }
+              }}
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                socket.volatile.emit("typing", !!e.target.value);
+              }}
+            />
+            <button
+              aria-label="Send"
+              disabled={!connected || !draft.trim() || sending}
+            >
+              {action?.mode === "Edit" ? <Check /> : <SendHorizontal />}
+            </button>
+          </form>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,6 +1,10 @@
 export type Contact = {
   id: number;
   name: string;
+  handle?: string;
+  photo?: string | null;
+  blocked?: boolean;
+  unavailable?: boolean;
   preview?: string;
   time?: string;
   unread?: number;

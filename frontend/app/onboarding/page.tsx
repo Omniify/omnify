@@ -2,6 +2,7 @@
 import { Plus, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Cards, Mark, useWorkspace } from "@/components/workspace";
+import { Avatar } from "@/components/avatar";
 import { RightPanel } from "@/components/ui/right-plane";
 import { greeting, messages } from "@/lib/workspace";
 
@@ -95,7 +96,7 @@ export default function Home() {
                 key={c.id}
                 href={messages + "?chat=" + c.id}
               >
-                <Mark id="messages" />
+                <Avatar person={c} />
                 <span>
                   <strong>{c.name}</strong>
                   <small>

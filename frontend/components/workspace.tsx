@@ -7,11 +7,13 @@ import {
   MessageCircleMore,
   NotebookPen,
 } from "lucide-react";
-import { initials, type Contact } from "@/lib/chat";
+import { Avatar } from "./avatar";
+import { type Contact } from "@/lib/chat";
 import { apps, isExternal } from "@/lib/workspace";
 
 export type Workspace = {
   user: Contact;
+  setUser: (user: Contact) => void;
   email: string;
   chats: Contact[];
   setChats: (chats: Contact[]) => void;
@@ -59,7 +61,7 @@ export function Identity() {
   const { user, email } = useWorkspace();
   return (
     <>
-      <span className="ws-avatar">{initials(user.name)}</span>
+      <Avatar person={user} />
       <span className="ws-identity">
         <strong>{user.name}</strong>
         {email && <small>{email}</small>}

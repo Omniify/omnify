@@ -597,3 +597,86 @@
     }
   }
 }
+
+.chat-app {
+  & header button.show-person {
+    flex: 1;
+    width: auto;
+    text-align: left;
+    min-width: 0;
+    height: auto;
+    border-radius: 10px;
+    color: var(--ink);
+  }
+  & .contact-card {
+    margin: auto;
+    width: min(360px, calc(100vw - 32px));
+    max-height: 90dvh;
+    border-radius: 20px;
+    border: 0;
+    text-align: center;
+    background: #fff;
+    color: var(--ink);
+    padding: 30px 24px 24px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 18px 60px #102e2a24;
+    &::backdrop {
+      background: #102e2a66;
+    }
+    & .dismiss-contact {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    & .portrait {
+      width: 96px;
+      height: 96px;
+      font-size: 28px;
+      margin: 0 auto 14px;
+    }
+    & h2 {
+      font-size: 22px;
+      font-weight: 650;
+    }
+    & p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    & p + p {
+      margin: 20px 0;
+      line-height: 1.55;
+    }
+    & button:last-child {
+      width: 100%;
+      padding: 13px;
+      background: #feeaea;
+      color: #a22a30;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+  }
+  & .block-notice {
+    background: white;
+    color: var(--muted);
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  & .block-notice button {
+    color: var(--green);
+    font-weight: 600;
+  }
+  @media (max-width: 420px) {
+    & .thread header {
+      padding-inline: 6px;
+      gap: 3px;
+    }
+    & .thread header .portrait {
+      width: 33px;
+      height: 33px;
+    }
+  }
+}

@@ -25,6 +25,7 @@ export const RegisterPage = () => {
     resolver: zodResolver(RegisterSchema),
     defaultValues: {
       fullname: "",
+      handle: "",
       email: "",
       password: "",
     },
@@ -49,13 +50,19 @@ export const RegisterPage = () => {
       const result = await response.json();
       // failure case: bad credentials, validation error, etc.
       if (!response.ok || !result.success) {
-        toast.warning(result.message || "Registe failed, try again");
+        if (result.field === "handle")
+          form.setError(
+            "handle",
+            { message: result.message },
+            { shouldFocus: true },
+          );
+        else toast.warning(result.message || "Could not create account");
         return;
       }
       // success
       if (response.ok && result.success) {
-        toast.success(result.message, {
-          className: "bg-green-300 text-white border-none",
+        toast.success("Account created · @" + result.user.handle, {
+          duration: 7000,
         });
 
         form.reset();
@@ -64,7 +71,7 @@ export const RegisterPage = () => {
       }
     } catch (error) {
       console.error("Register  error:", error);
-      toast.error("Fail to create a account", {
+      toast.error("Could not create account", {
         className: "bg-red-300 text-white border-none",
       });
     } finally {
@@ -79,7 +86,9 @@ export const RegisterPage = () => {
           {/* Left Side */}
           <div className="relative hidden flex-col overflow-hidden px-6 py-6 sm:flex">
             {/* Logo */}
-            <div className="text-2xl"><OmnifyLogo /></div>
+            <div className="text-2xl">
+              <OmnifyLogo />
+            </div>
 
             {/* Text */}
             <div className="pt-10">
@@ -111,7 +120,9 @@ export const RegisterPage = () => {
           {/* Right Side */}
           <div className="bg-white px-2 py-6 sm:px-8">
             {/* Logo */}
-            <div className="pb-6 text-[22px] sm:hidden"><OmnifyLogo /></div>
+            <div className="pb-6 text-[22px] sm:hidden">
+              <OmnifyLogo />
+            </div>
 
             {/* Heading */}
             <div>
@@ -160,6 +171,41 @@ export const RegisterPage = () => {
                 )}
               </div>
 
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="handle"
+                  className="text-sm font-medium text-neutral-600"
+                >
+                  Omnify ID
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-2 text-emerald-800">
+                    @
+                  </span>
+                  <input
+                    id="handle"
+                    {...form.register("handle")}
+                    placeholder="your_id"
+                    maxLength={24}
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    aria-describedby="handle-tip"
+                    className="h-10 w-full rounded-md border bg-neutral-50 pl-10 pr-3 text-sm focus:ring-2 focus:ring-emerald-300"
+                  />
+                </div>
+                <p
+                  id="handle-tip"
+                  className={
+                    form.formState.errors.handle
+                      ? "text-xs text-red-600"
+                      : "text-xs text-neutral-600"
+                  }
+                >
+                  {form.formState.errors.handle?.message ||
+                    "3–24 letters, numbers or underscores. Leave blank for an automatic ID."}
+                </p>
+              </div>
               {/* Email */}
               <div className="flex flex-col gap-1">
                 <label
