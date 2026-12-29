@@ -71,6 +71,17 @@ def check_mobile_thread(page, sender):
     }""")
     if os.environ.get("TEST_SHOTS"):
         page.screenshot(path="/tmp/keyboard.png", clip={"x":0,"y":72,"width":390,"height":365})
+    # At landscape keyboard height even a short conversation can overflow.
+    page.evaluate("""() => {
+      const vv = window.visualViewport;
+      Object.defineProperty(vv, 'height', {configurable:true, value:205});
+      vv.dispatchEvent(new Event('resize'));
+    }""")
+    page.wait_for_function("""() => {
+      const log = document.querySelector('.history');
+      return log.clientHeight < log.scrollHeight &&
+        Math.abs(log.scrollHeight - log.clientHeight - log.scrollTop) < 2;
+    }""")
     draft.fill("")
     draft.blur()
     page.evaluate("""() => {

@@ -372,6 +372,7 @@ function Thread({
   const input = useRef<HTMLTextAreaElement>(null);
   const thread = useRef<HTMLElement>(null);
   const log = useRef<HTMLDivElement>(null);
+  const bottom = useRef(true);
   const retry = useRef({ key: "", uuid: "" });
   const last = rows.at(-1)?.id;
   const visibleStart = useRef<number | undefined>(undefined);
@@ -382,11 +383,16 @@ function Thread({
 
     // Phone keyboards can shrink and pan the visible area without resizing
     // the layout viewport. Leave pinch zoom under the browser's control.
-    function fit() {
-      if (!viewport || !element || viewport.scale !== 1) return;
+    const fit = () => {
+      if (viewport.scale !== 1) return;
+      const box = log.current;
+      // A pending scroll event can run before ResizeObserver and mistake
+      // a shorter viewport for the reader scrolling up.
+      const follow = box && bottom.current;
       element.style.setProperty("--thread-height", viewport.height + "px");
       element.style.setProperty("--thread-top", viewport.offsetTop + "px");
-    }
+      if (follow) box.scrollTop = box.scrollHeight;
+    };
     fit();
     viewport.addEventListener("resize", fit);
     viewport.addEventListener("scroll", fit);
@@ -420,7 +426,6 @@ function Thread({
       setChanging(false);
     }
   }
-  const bottom = useRef(true);
   useEffect(() => {
     let version = 0,
       timer: ReturnType<typeof setTimeout>;
