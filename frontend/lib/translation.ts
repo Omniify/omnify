@@ -92,7 +92,11 @@ export async function savePreferences(
       language,
       mode,
     });
-    localStorage.removeItem(localKey(account));
+    try {
+      localStorage.removeItem(localKey(account));
+    } catch {
+      /* Saved remotely. */
+    }
     return result;
   } catch (error) {
     if (mode === "google" || !localStorage.getItem("user_token")) throw error;
@@ -152,10 +156,6 @@ type BrowserAI = {
   };
 };
 const browser = globalThis as BrowserAI;
-export function supportsDevice() {
-  return !!(browser.LanguageDetector && browser.Translator);
-}
-
 let detector: Promise<Detector> | undefined;
 export async function prepareDetector() {
   const api = browser.LanguageDetector;
@@ -168,35 +168,114 @@ export async function prepareDetector() {
   return detector;
 }
 
-export class PackNeeded extends Error {}
+export class PackNeeded extends Error {
+  constructor(
+    readonly size = "",
+    readonly source?: string,
+  ) {
+    super("Download language pack");
+  }
+}
 
-// Never switch to a network translator if a local language pair is unavailable.
+export class PairUnavailable extends Error {}
+
+let worker: Worker | undefined;
+let sequence = 0;
+const pending = new Map<
+  number,
+  { resolve: (value: string) => void; reject: (error: Error) => void }
+>();
+let idle: ReturnType<typeof setTimeout> | undefined;
+function releaseWorker() {
+  if (pending.size) return;
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    worker?.terminate();
+    worker = undefined;
+  }, 120000);
+}
+
+function localPack(
+  text: string,
+  source: string | undefined,
+  language: string,
+  download: boolean,
+  signal: AbortSignal,
+) {
+  if (signal.aborted) throw signal.reason;
+  if (!worker) {
+    worker = new Worker("/translation-worker.js", { type: "module" });
+    worker.onmessage = ({ data }) => {
+      if (data.ready) {
+        window.dispatchEvent(new Event("omnify-pack-ready"));
+        return;
+      }
+      const job = pending.get(data.id);
+      if (!job) return;
+      if (data.pack) job.reject(new PackNeeded(data.pack, data.source));
+      else if (data.unsupported) job.reject(new PairUnavailable());
+      else if (data.failed) job.reject(new Error("Translation unavailable"));
+      else job.resolve(data.result);
+    };
+    worker.onerror = () => {
+      worker?.terminate();
+      worker = undefined;
+      for (const job of pending.values())
+        job.reject(new Error("Translation unavailable"));
+    };
+  }
+  clearTimeout(idle);
+  const id = ++sequence;
+  const cancel = () => pending.get(id)?.reject(signal.reason);
+  return new Promise<string>((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    signal.addEventListener("abort", cancel, { once: true });
+    worker!.postMessage({ id, text, source, language, download });
+  }).finally(() => {
+    pending.delete(id);
+    signal.removeEventListener("abort", cancel);
+    releaseWorker();
+  });
+}
+
+// Saving a preference never requires a browser API or a model download.
+// A native download and a fallback pack require separate user gestures.
 export async function onDevice(
   text: string,
   language: string,
-  allowDownload: boolean,
+  pack: PackNeeded | undefined,
+  signal: AbortSignal,
 ) {
+  if (!/\p{L}/u.test(text)) return text;
+  let source = pack?.source;
   const api = browser.Translator;
-  if (!api) throw Error("Use a supported browser");
-  if (
-    !allowDownload &&
-    !detector &&
-    (await browser.LanguageDetector?.availability()) === "downloadable"
-  )
-    throw new PackNeeded();
-  const [best] = await (await prepareDetector()).detect(text);
-  if (!best || best.detectedLanguage === "und" || best.confidence < 0.35)
-    return text;
-  const sourceLanguage = best.detectedLanguage;
-  if (sourceLanguage.split("-")[0] === language.split("-")[0]) return text;
-  const pair = { sourceLanguage, targetLanguage: language };
-  const availability = await api.availability(pair);
-  if (availability === "unavailable") throw Error("Unsupported language pair");
-  if (availability === "downloadable" && !allowDownload) throw new PackNeeded();
-  const engine = await api.create(pair);
-  try {
-    return await engine.translate(text);
-  } finally {
-    engine.destroy();
+  if (!pack?.size && api && browser.LanguageDetector) {
+    try {
+      if (
+        !pack &&
+        !detector &&
+        (await browser.LanguageDetector.availability()) === "downloadable"
+      )
+        throw new PackNeeded();
+      const [best] = await (await prepareDetector()).detect(text);
+      if (best && best.detectedLanguage !== "und" && best.confidence >= 0.35) {
+        source = best.detectedLanguage;
+        if (source.split("-")[0] === language.split("-")[0]) return text;
+        const pair = { sourceLanguage: source, targetLanguage: language };
+        const availability = await api.availability(pair);
+        if (availability === "downloadable" && !pack) throw new PackNeeded();
+        if (availability !== "unavailable") {
+          const engine = await api.create(pair);
+          try {
+            return await engine.translate(text);
+          } finally {
+            engine.destroy();
+          }
+        }
+      }
+    } catch (error) {
+      if (error instanceof PackNeeded) throw error;
+    }
   }
+  return localPack(text, source, language, !!pack?.size, signal);
 }

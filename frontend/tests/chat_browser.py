@@ -58,20 +58,47 @@ def run(browser):
     expect(bob.locator("article")).to_contain_text("Hello from desktop")
     expect(alice.get_by_label("Read", exact=True)).to_be_visible()
     print("PASS search, realtime, unread, delivery and read receipts")
-    # An unsupported browser should see only usable controls.
+    # The language switch must work even when the browser lacks native AI.
     bob.evaluate("""() => {
       Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:undefined});
       Object.defineProperty(window, 'Translator', {configurable:true, value:undefined});
     }""")
     bob.locator(".thread .language-button").click()
     dialog = bob.locator(".reading-dialog")
-    expect(dialog.locator("p, input:disabled, input[value=device]")).to_have_count(0)
+    expect(dialog.locator("p, input:disabled")).to_have_count(0)
+    expect(dialog.locator("input[value=device]")).to_be_enabled()
     expect(dialog.locator("input[value=off]")).to_be_checked()
     expect(dialog.locator("select")).to_be_visible()
     if os.environ.get("TEST_SHOTS"):
         bob.screenshot(path="/tmp/compact-language.png")
     dialog.get_by_text("Save preferences").click()
     expect(dialog).to_have_count(0)
+    alice.locator(".thread .language-button").click()
+    desktop = alice.locator(".reading-dialog")
+    desktop.locator("select").select_option("fr")
+    desktop.locator("input[value=device]").check()
+    desktop.get_by_text("Save preferences").click()
+    expect(desktop).to_have_count(0)
+    bob.locator(".thread .language-button").click()
+    dialog.locator("select").select_option("hi")
+    dialog.locator("input[value=device]").check()
+    dialog.get_by_text("Save preferences").click()
+    expect(dialog).to_have_count(0)
+    expect(bob.get_by_text("Download language pack", exact=False)).to_be_visible()
+    expect(bob.locator("article")).to_contain_text("Hello from desktop")
+    # Clear browser-only preferences to check the account-backed read.
+    for page, language in [(alice, "fr"), (bob, "hi")]:
+        page.evaluate("""() => Object.keys(localStorage).filter(k => k.startsWith('omnify:reading:')).forEach(k => localStorage.removeItem(k))""")
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        expect(page.locator(".thread .language-button span")).to_have_text(language)
+        page.locator(".thread .language-button").click()
+        settings = page.locator(".reading-dialog")
+        expect(settings.locator("select")).to_have_value(language)
+        expect(settings.locator("input[value=device]")).to_be_checked()
+        settings.locator("input[value=off]").check()
+        settings.get_by_text("Save preferences").click()
+        expect(settings).to_have_count(0)
+    print("PASS independent language settings, on/off and fallback pack without browser AI")
     # Simulate browser models so CI never downloads packs or sends private text to a provider.
     bob.evaluate("""() => {
       Object.defineProperty(window, 'LanguageDetector', {configurable:true, value:{

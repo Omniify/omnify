@@ -7,9 +7,8 @@ import {
   languages,
   onDevice,
   PackNeeded,
-  prepareDetector,
   savePreferences,
-  supportsDevice,
+  PairUnavailable,
   type Reading,
 } from "@/lib/translation";
 
@@ -51,12 +50,8 @@ export function LanguageDialog({
   close: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const device = supportsDevice();
   const [mode, setMode] = useState<Reading["mode"]>(
-    (reading.mode === "device" && !device) ||
-      (reading.mode === "google" && !reading.cloudAvailable)
-      ? "off"
-      : reading.mode,
+    reading.mode === "google" && !reading.cloudAvailable ? "off" : reading.mode,
   );
   const [language, setLanguage] = useState(reading.language);
   const [busy, setBusy] = useState(false);
@@ -70,15 +65,12 @@ export function LanguageDialog({
     setBusy(true);
     setError("");
     try {
-      if (mode === "device") await prepareDetector();
       const next = await savePreferences(account, language, mode);
       save(next);
       if (next.localOnly) toast("Saved in this browser.");
       close();
     } catch {
-      setError(
-        "Couldn’t save. Check your connection and translation availability.",
-      );
+      setError("Couldn’t save. Check your connection and try again.");
       setBusy(false);
     }
   }
@@ -131,18 +123,16 @@ export function LanguageDialog({
             Off<small>Always show the original text.</small>
           </span>
         </label>
-        {device && (
-          <label>
-            <input
-              type="radio"
-              name="translation"
-              value="device"
-              checked={mode === "device"}
-              onChange={() => setMode("device")}
-            />
-            <span>On</span>
-          </label>
-        )}
+        <label>
+          <input
+            type="radio"
+            name="translation"
+            value="device"
+            checked={mode === "device"}
+            onChange={() => setMode("device")}
+          />
+          <span>On</span>
+        </label>
         {reading.cloudAvailable && (
           <label>
             <input
@@ -163,7 +153,7 @@ export function LanguageDialog({
       </fieldset>
       {error && <p role="alert">{error}</p>}
       <button className="reading-save" disabled={busy} onClick={apply}>
-        {busy ? "Preparing…" : "Save preferences"}
+        {busy ? "Saving…" : "Save preferences"}
       </button>
     </dialog>
   );
@@ -182,20 +172,21 @@ export function IncomingText({
   const element = useRef<HTMLSpanElement>(null);
   const [translated, setTranslated] = useState("");
   const [original, setOriginal] = useState(false);
-  const [problem, setProblem] = useState("");
+  const [problem, setProblem] = useState<Error>();
   const [busy, setBusy] = useState(false);
   const request = useRef<AbortController | null>(null);
   const run = useCallback(
-    async (download: boolean) => {
+    async (pack?: PackNeeded) => {
+      request.current?.abort();
       const controller = new AbortController();
       request.current = controller;
       const { signal } = controller;
       setBusy(true);
-      setProblem("");
+      setProblem(undefined);
       try {
         const result =
           mode === "device"
-            ? await onDevice(content, language, download)
+            ? await onDevice(content, language, pack, signal)
             : (
                 await chatRequest<{ translatedText: string }>(
                   "messages/" + id + "/translate",
@@ -206,14 +197,16 @@ export function IncomingText({
               ).translatedText;
         if (!signal.aborted && result !== content) setTranslated(result);
       } catch (error) {
-        if (!signal.aborted)
-          setProblem(
-            error instanceof PackNeeded
-              ? "Download language pack"
-              : error instanceof Error && error.message === "Retry in a minute"
-                ? error.message
-                : "Retry translation",
-          );
+        if (signal.aborted) return;
+        if (
+          error instanceof PackNeeded ||
+          error instanceof PairUnavailable ||
+          (error instanceof Error && error.message === "Retry in a minute")
+        ) {
+          setProblem(error);
+        } else {
+          setProblem(new Error("Retry translation"));
+        }
       } finally {
         if (!signal.aborted) setBusy(false);
       }
@@ -224,7 +217,7 @@ export function IncomingText({
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      void run(false);
+      void run();
     });
     observer.observe(element.current!);
     return () => {
@@ -232,6 +225,12 @@ export function IncomingText({
       request.current?.abort();
     };
   }, [run]);
+  useEffect(() => {
+    if (!(problem instanceof PackNeeded) || !problem.size) return;
+    const retry = () => void run();
+    window.addEventListener("omnify-pack-ready", retry);
+    return () => window.removeEventListener("omnify-pack-ready", retry);
+  }, [problem, run]);
   const showing = !!translated && !original;
   return (
     <>
@@ -242,11 +241,21 @@ export function IncomingText({
         <div className="translation-note">
           {busy &&
             (mode === "device" ? "Preparing translation…" : "Translating…")}
-          {problem && (
-            <button disabled={busy} onClick={() => run(true)}>
-              {problem}
-            </button>
-          )}
+          {problem instanceof PairUnavailable
+            ? "Language pair unavailable on this device"
+            : problem && (
+                <button
+                  disabled={busy}
+                  onClick={() =>
+                    run(problem instanceof PackNeeded ? problem : undefined)
+                  }
+                >
+                  {problem.message}
+                  {problem instanceof PackNeeded &&
+                    problem.size &&
+                    " (" + problem.size + ")"}
+                </button>
+              )}
           {showing && mode === "google" && (
             <a
               className="google-attribution"
