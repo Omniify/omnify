@@ -1,0 +1,197 @@
+.screen,
+.intro,
+.inline {
+  --cycle: 2.4s;
+  color: #073f35;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  font-family: var(--font-sans, system-ui), sans-serif;
+}
+
+.screen,
+.intro {
+  min-height: 100dvh;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #fff 8%,
+    #f6fcfa 55%,
+    #e6f7f0 100%
+  );
+  position: relative;
+  isolation: isolate;
+}
+
+.screen::before,
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#0d71551c 0.85px, transparent 1px) center / 22px
+    22px;
+  mask-image: radial-gradient(ellipse at center, transparent 10%, #000 95%);
+}
+
+.intro {
+  --cycle: 1.1s;
+  --loops: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  animation: reveal 1.25s ease-in-out forwards;
+}
+
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.symbol {
+  width: clamp(136px, 21vmin, 180px);
+  height: auto;
+  overflow: visible;
+  color: #19aa7d;
+}
+
+.name {
+  font-size: clamp(32px, 5vmin, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  font-weight: 700;
+  padding-right: 0.055em;
+}
+.name span {
+  color: #09855f;
+}
+
+.spin {
+  transform-origin: 80px 80px;
+  animation: turn var(--cycle) cubic-bezier(0.55, 0, 0.25, 1)
+    var(--loops, infinite);
+}
+.arc {
+  stroke-dasharray: 79 221;
+  stroke-dashoffset: 39.5;
+  animation: contract var(--cycle) ease-in-out var(--loops, infinite);
+}
+.piece {
+  animation: gather var(--cycle) cubic-bezier(0.37, 0, 0.23, 1)
+    var(--loops, infinite);
+}
+.piece:nth-child(1) {
+  animation-delay: calc(var(--cycle) * -0.04);
+  --x: 3.71px;
+  --y: -16px;
+}
+.piece:nth-child(2) {
+  --x: 0px;
+  --y: 32px;
+}
+.piece:nth-child(3) {
+  animation-delay: calc(var(--cycle) * 0.04);
+  --x: -3.71px;
+  --y: -16px;
+}
+
+.ripples circle {
+  transform-origin: 80px 80px;
+  opacity: 0;
+  animation: ripple var(--cycle) ease-out var(--loops, infinite);
+}
+.ripples circle + circle {
+  animation-delay: calc(var(--cycle) * 0.085);
+}
+
+.inline {
+  padding: 18px 0;
+}
+.inline .lockup {
+  flex-direction: row;
+  gap: 6px;
+  color: #496b62;
+  font-size: 14px;
+  font-weight: 500;
+}
+.inline .symbol {
+  width: 44px;
+}
+.inline .ripples {
+  display: none;
+}
+
+@keyframes turn {
+  0%,
+  5% {
+    transform: rotate(-360deg);
+  }
+  45%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes contract {
+  0%,
+  8%,
+  93%,
+  100% {
+    stroke-dasharray: 79 221;
+    stroke-dashoffset: 39.5;
+  }
+  38%,
+  67% {
+    stroke-dasharray: 0.02 299.98;
+    stroke-dashoffset: 0.01;
+  }
+}
+@keyframes gather {
+  0%,
+  33%,
+  81%,
+  100% {
+    transform: translate(0, 0);
+  }
+  46%,
+  64% {
+    transform: translate(var(--x), var(--y));
+  }
+  54% {
+    transform: translate(var(--x), calc(var(--y) - 12px));
+  }
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.78);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.38;
+  }
+  40%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+  .screen *,
+  .inline * {
+    animation: none !important;
+  }
+}

@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLoader } from "@/components/ui/omnify-loader";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AppSidebar } from "@/components/ui/app-sidebar";
@@ -109,7 +110,7 @@ export default function DashboardLayout({
             <button onClick={signOut}>Log out</button>
           </>
         ) : (
-          <p>Opening Omnify…</p>
+          <OmnifyLoader />
         )}
       </div>
     );

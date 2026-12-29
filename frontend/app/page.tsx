@@ -1,3 +1,4 @@
+import { OmnifyLoader } from "@/components/ui/omnify-loader";
 import { Control } from "@/components/landing-page/control";
 import Footer from "@/components/landing-page/footer";
 import { HeroSection } from "@/components/landing-page/hero-section";
@@ -9,6 +10,7 @@ import { Works } from "@/components/landing-page/works";
 export default function Home() {
   return (
     <div>
+      <OmnifyLoader variant="intro" />
       <NavBar />
       <HeroSection />
       <TrustedSection />
