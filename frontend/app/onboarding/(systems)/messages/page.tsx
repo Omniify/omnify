@@ -617,7 +617,7 @@ function Thread({
         <p>
           {person.blocked
             ? "You blocked this account. Your chat history is still here."
-            : "Blocking stops messages, typing and online status in both directions. Your chat history stays here."}
+            : "Blocking stops messages."}
         </p>
         <button disabled={changing} onClick={toggleBlock}>
           {person.blocked ? "Unblock account" : "Block account"}
