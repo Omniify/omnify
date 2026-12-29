@@ -1,0 +1,33 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  color: #073f35;
+  font-family: var(--font-sans, system-ui), sans-serif;
+  font-weight: 720;
+  letter-spacing: -0.052em;
+  line-height: 1.15;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.mark {
+  flex: none;
+  width: 1.28em;
+  height: 1.28em;
+}
+.stacked {
+  flex-direction: column;
+  gap: 0.48em;
+}
+.stacked .mark {
+  width: 2.15em;
+  height: 2.15em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+  }
+  a:is(:hover, :focus-visible) .logo .mark {
+    transform: rotate(-12deg) scale(1.07);
+  }
+}

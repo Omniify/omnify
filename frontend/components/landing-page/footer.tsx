@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLogo } from "@/components/ui/omnify-logo";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -50,7 +51,7 @@ const Footer = () => {
               href="/"
               className="inline-block text-2xl font-semibold tracking-[-0.03em] text-neutral-900"
             >
-              Omni<span className="text-primary">fy</span>
+              <OmnifyLogo />
             </Link>
 
             <p className="mt-2 max-w-xs font-sans text-xs leading-5 text-neutral-600">
@@ -153,7 +154,7 @@ const Footer = () => {
 
         {/* ================= BOTTOM BAR ================= */}
         <div className="mt-10 flex flex-col font-sans gap-4 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>{new Date().getFullYear()} © Omnify . All rights reserved.</p>
+          <p>{new Date().getFullYear()} © Omnify. All rights reserved.</p>
 
           <button
             onClick={scrollUp}

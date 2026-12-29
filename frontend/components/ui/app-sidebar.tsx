@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLogo } from "@/components/ui/omnify-logo";
 import {
   CalendarDays,
   FileText,
@@ -29,8 +30,7 @@ export function AppSidebar({ close }: { close?: () => void }) {
     <div className="ws-nav">
       <div className="ws-brand">
         <Link href={home} onClick={close}>
-          <span className="ws-ring" />
-          Omnify
+          <OmnifyLogo />
         </Link>
         {close && (
           <button aria-label="Close navigation" onClick={close}>
@@ -56,8 +56,7 @@ export function AppSidebar({ close }: { close?: () => void }) {
       </nav>
       <div className="ws-tip">
         <div>
-          <span className="ws-ring" />
-          Omnify
+          <OmnifyLogo />
         </div>
         <b>Your apps. One place.</b>
         <p>Choose the shortcuts you use most.</p>

@@ -1,0 +1,139 @@
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  font-family: var(--font-sans, system-ui), sans-serif;
+  color: #112b2a;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.dashboard,
+.map {
+  display: flex;
+  position: relative;
+  border-radius: 2.6cqw;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 2cqw 6cqw #065d4016,
+    0 0.4cqw 1.2cqw #0248390b;
+  border: 1px solid #d9ede5;
+  font-size: 1.85cqw;
+}
+.sidebar {
+  width: 24%;
+  padding: 3cqw 1.8cqw;
+  background: #f1faf6;
+}
+.sidebar > span:first-child {
+  font-size: 3.35cqw;
+  margin: 0 0 3cqw 1cqw;
+}
+.sidebar > span:not(:first-child),
+.toolbar,
+.toolbar span {
+  display: flex;
+  align-items: center;
+  gap: 1.35cqw;
+  padding: 1.5cqw;
+  border-radius: 1cqw;
+}
+.sidebar > span:nth-child(2) {
+  background: #d4f3e5;
+  color: #066b55;
+  font-weight: 650;
+}
+.sidebar svg,
+.toolbar svg {
+  width: 2.55cqw;
+  height: 2.55cqw;
+}
+.main {
+  width: 76%;
+  padding: 2cqw 3cqw 3.7cqw;
+}
+.toolbar {
+  padding: 0;
+  color: #547068;
+  margin-bottom: 3.6cqw;
+  gap: 2.2cqw;
+}
+.toolbar span {
+  margin-right: auto;
+  width: 64%;
+  padding: 0.9cqw 1.3cqw;
+  background: #f5f9f7;
+}
+.toolbar b {
+  background: #d8f6e9;
+  padding: 1cqw;
+  border-radius: 50%;
+  color: #055548;
+}
+.main strong {
+  font-size: 3.7cqw;
+  letter-spacing: -0.05em;
+}
+.main p,
+.tiles small {
+  color: #647e76;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqw;
+  margin-top: 2.8cqw;
+}
+.tiles > div {
+  padding: 2cqw 1.6cqw;
+  display: grid;
+  background: #fff;
+  box-shadow:
+    0 0.35cqw 1cqw #0447310a,
+    inset 0 0 0 0.17cqw #e0eee9;
+  border-radius: 1.5cqw;
+}
+.tiles > div > span {
+  width: 4.6cqw;
+  margin-bottom: 1.3cqw;
+}
+.tiles svg,
+.map span svg {
+  width: 100%;
+  height: auto;
+  color: #039767;
+}
+.tiles small {
+  font-size: 1.45cqw;
+}
+.map {
+  aspect-ratio: 5/3;
+  background: radial-gradient(#acf5d680, transparent 66%), #f5fdf9;
+}
+.map > svg {
+  width: 100%;
+}
+.map > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 12cqw;
+  height: 12cqw;
+  background: white;
+  border-radius: 3cqw;
+  padding: 2.4cqw;
+  box-shadow:
+    0 1cqw 3cqw #05563e1a,
+    inset 0 0 0 0.2cqw #d1f0e3;
+}
+.map .center {
+  top: 50%;
+  left: 50%;
+  width: 20cqw;
+  height: 20cqw;
+  border-radius: 50%;
+  font-size: 12cqw;
+  box-shadow:
+    0 0 0 1.6cqw #ffffff70,
+    0 1cqw 5cqw #0a885f45;
+}

@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import Image from "next/image";
+import { DashboardPreview } from "@/components/landing-page/previews";
 import React from "react";
 
 const features = [
@@ -46,15 +46,8 @@ export const Control = () => {
 
           {/* Right side */}
           <div className="w-full p-0">
-            <div className="relative mt-6 w-full aspect-16/10 sm:aspect-video sm:scale-110 sm:origin-left">
-              <Image
-                src="/images/dashbord.png"
-                alt="Omnify dashboard"
-                fill
-                priority
-                sizes="(max-width: 640px) 100vw, 60vw"
-                className="object-contain object-center"
-              />
+            <div className="mt-6 w-full">
+              <DashboardPreview />
             </div>
           </div>
         </div>

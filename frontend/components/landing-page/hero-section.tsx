@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import { DashboardPreview } from "@/components/landing-page/previews";
 import Link from "next/link";
 
 export const HeroSection = () => {
@@ -45,15 +45,8 @@ export const HeroSection = () => {
 
         {/*Right side */}
         <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
-          <div className="relative mx-auto mt-6 w-full max-w-3xl aspect-video overflow-hidden">
-            <Image
-              src="/images/main-image.png"
-              alt="Omnify dashboard"
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
-              className="object-contain"
-            />
+          <div className="mx-auto mt-6 w-full max-w-3xl">
+            <DashboardPreview />
           </div>
         </div>
       </div>

@@ -60,22 +60,7 @@
   justify-content: space-between;
   min-height: 76px;
   padding: 0 14px;
-  font-size: 26px;
-  font-weight: 740;
-  letter-spacing: -1px;
-  color: #075844;
-}
-.ws-brand a,
-.ws-tip div {
-  gap: 10px;
-}
-.ws-ring {
-  display: inline-block;
-  width: 1.34em;
-  height: 1.34em;
-  border: 0.35em solid var(--emerald);
-  border-radius: 50%;
-  background: transparent;
+  font-size: clamp(22px, 1.75vw, 26px);
 }
 .ws-nav nav {
   display: grid;

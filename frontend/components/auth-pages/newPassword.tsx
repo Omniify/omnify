@@ -1,4 +1,5 @@
 "use client";
+import { OmnifyLogo } from "@/components/ui/omnify-logo";
 
 import { useState } from "react";
 import { Eye, EyeOff, LockKeyhole, ArrowLeft } from "lucide-react";
@@ -33,32 +34,13 @@ export const NewPassword = () => {
       <Card className="w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
         <div className="p-6 sm:p-8">
           {/* Logo */}
-          <div className="mb-8 flex items-center gap-2">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[7px] border border-primary bg-primary">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="text-background"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-
-                <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 5a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0v-4a3 3 0 0 0-3-3m0 2a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1" />
-              </svg>
-            </div>
-
-            <h1 className="text-lg font-semibold tracking-[-0.03em] text-neutral-900">
-              Omnify
-            </h1>
-          </div>
+          <div className="mb-8 text-[22px]"><OmnifyLogo /></div>
 
           {/* Header */}
           <div className="mb-8 text-center">
-            <h2 className="font-sans text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
+            <h1 className="font-sans text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
               Create New Password
-            </h2>
+            </h1>
 
             <p className="mx-auto mt-3 max-w-sm font-sans text-sm leading-6 text-neutral-500 sm:text-[15px]">
               Create a strong new password for your account. Make sure your new

@@ -1,5 +1,5 @@
 import { BrainCircuit, Calendar, Check, Mail, MailCheck } from "lucide-react";
-import Image from "next/image";
+import { IntegrationPreview } from "@/components/landing-page/previews";
 import React, { ReactNode } from "react";
 
 interface PointsData {
@@ -30,28 +30,22 @@ export const Tools = () => {
       <div className="max-w-7xl mx-auto w-full ">
         <div className="grid grid-cols-1  sm:grid-cols-2  gap-3">
           <div className="w-full p-1 text-left tracking-tighter leading-normal font-sans">
-            <div className="relative mx-auto mt-6 w-full max-w-3xl  rounded-3xl bg-primary/10 h-full aspect-video overflow-hidden">
-              <Image
-                src="/images/tools.png"
-                alt="Omnify dashboard"
-                fill
-                priority
-                className=" object-contain"
-              />
+            <div className="mx-auto mt-6 w-full max-w-3xl">
+              <IntegrationPreview />
             </div>
           </div>
           <div className="p-2 w-full py-4 px-3 ">
             <div className="mt-6 flex flex-col gap-2.5">
               <h1 className="text-[12px] text-primary font-sans font-medium uppercase">
-                Everythibg connected
+                Everything connected
               </h1>
               <h2 className="text-[21px] max-w-[24rem] sm:text-4xl font-semibold font-sans text-left">
                 More than just apps.{" "}
                 <span className="text-primary">It&apos;s your workflow</span>
               </h2>
               <p className="text-left  tracking-tighter text-[14px] text-neutral-600 font-sans max-w-sm">
-                Onmnify keeps your communications, fits, calendar and tools in
-                perfects sync so you can focus on what really matters.
+                Omnify brings your messages, files, calendar and tools together
+                so you can focus on what really matters.
               </p>
             </div>
 

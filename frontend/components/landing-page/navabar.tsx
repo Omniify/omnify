@@ -1,6 +1,6 @@
 "use client";
+import { OmnifyLogo } from "@/components/ui/omnify-logo";
 import { NavbarLinks } from "@/types/navgation-types";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -28,7 +28,6 @@ export const NavBar = () => {
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 40) {
-        console.log("Height", scrolled);
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -42,35 +41,15 @@ export const NavBar = () => {
 
   return (
     <header
-      className={`w-full    mx-auto fixed top-0 z-50  left-0  right-0 ${scrolled ? "bg-secondary  blux-xs" : "  bg-transparent"}`}
+      className={`w-full    mx-auto fixed top-0 z-50  left-0  right-0 ${scrolled ? "bg-secondary/95 backdrop-blur-sm" : "  bg-transparent"}`}
     >
       <nav className="mx-auto   max-w-6xl w-full flex h-16 items-center justify-between px-2 sm:px-4">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="group flex w-fit gap-1 items-center "
-          aria-label="Omnify"
-        >
-          {/* Logo mark */}
-          {/* <div className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ">
-            <Image
-              src="/images/logo.png"
-              alt="Omnify"
-              fill
-              priority
-              className="object-contain transition-transform duration-200 group-hover:scale-105"
-            />
-          </div> */}
-
-          {/* Wordmark */}
-          <h1 className="text-[28px] text-neutral-900 font-sans font-semibold tracking-[-0.03em] ">
-            Omni
-            <span className="text-primary">Fy</span>
-          </h1>
+        <Link href="/" className="text-[clamp(20px,4vw,27px)]">
+          <OmnifyLogo />
         </Link>
 
         {/* Navigation */}
-        <div className="hidden items-center gap-10  md:flex ">
+        <div className="hidden items-center gap-8 lg:flex ">
           {NavLinks.map((link) => (
             <Link
               key={link.name}
